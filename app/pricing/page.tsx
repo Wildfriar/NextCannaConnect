@@ -2,15 +2,32 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IconCheck } from '@/components/Icons';
 import { PLANS, FEATURE_MATRIX, PRICING_FAQS } from '@/lib/data';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Pricing | NextCanna Connect',
-  description: 'Choose the plan that matches your goals. Free, Select and Verified Pro listings. Upgrade anytime.',
+  description:
+    'Choose the right plan for your cannabis business. Free listing, Select verification, or Verified Pro premium placement.',
+  path: '/pricing',
+});
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PRICING_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 
 export default function PricingPage() {
   return (
     <div className="page wide">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <p className="kick">Pricing</p>
       <h1>Grow Your Cannabis Business</h1>
       <p className="lede">Choose the plan that matches your goals. Upgrade anytime.</p>

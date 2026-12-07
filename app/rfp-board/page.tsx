@@ -2,12 +2,14 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IconLock } from '@/components/Icons';
 import { CATEGORIES } from '@/lib/data';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'RFP Board — Cannabis Industry Requests for Proposals | NextCanna Connect',
   description:
-    'Browse open Requests for Proposals from buyers across the cannabis industry. Available to Select and Verified Pro members.',
-};
+    'Browse open requests for proposals from cannabis operators and respond as a verified vendor.',
+  path: '/rfp-board',
+});
 
 export default function RfpBoardPage() {
   return (

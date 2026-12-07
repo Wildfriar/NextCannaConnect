@@ -2,12 +2,14 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import NewsletterForm from '@/components/NewsletterForm';
 import { ARTICLES, BLOG_CATEGORIES } from '@/lib/data';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Cannabis Industry Insights | NextCanna Connect',
   description:
-    'Expert analysis, regulatory updates, and strategic intelligence designed for the professional cannabis ecosystem.',
-};
+    'Expert analysis, regulatory updates, and strategic intelligence for the professional cannabis industry.',
+  path: '/blog',
+});
 
 export default function BlogPage() {
   const featured = ARTICLES.find((a) => a.featured)!;

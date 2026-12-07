@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import CategoryTile from '@/components/CategoryTile';
 import { CATEGORIES } from '@/lib/data';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Directory & Categories | NextCanna Connect',
   description:
-    'Browse the full NextCanna Connect marketplace through our specialized product and operational classifications.',
-};
+    'Browse the full NextCanna Connect marketplace through our specialized product and operational classifications. Expertly curated for rapid sourcing.',
+  path: '/categories',
+});
 
 export default function CategoriesPage() {
   return (

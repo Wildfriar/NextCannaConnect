@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IconArrow } from '@/components/Icons';
+import { buildMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'About Us | NextCanna Connect',
   description:
-    'Built from the inside out. The founder perspective, our commitment to credible, transparent, useful connections, and the operators who make NextCanna Connect work.',
-};
+    'Built from the inside out. NextCanna Connect was born from firsthand experience navigating a fragmented, relationship-driven industry.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (
