@@ -1,9 +1,10 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { IconCategory, IconMapPin } from './Icons';
+import { IconCategory } from './Icons';
 import type { Listing } from '@/lib/data';
 import { hash, initials } from '@/lib/data';
 
+// Brand-safe gradient palettes for the listing cards, picked deterministically by hash.
+// The site does not host real photos of each operator, so cards show their initials in
+// a branded tile until the operator supplies their own imagery.
 const GRADS = [
   'linear-gradient(135deg, #e7efef 0%, #cfdfe0 100%)',
   'linear-gradient(135deg, #e9efe4 0%, #cfdac3 100%)',
@@ -16,32 +17,23 @@ const TEXTCOLORS = ['#003320', '#196774', '#333121', '#023E73', '#8a6c1f'];
 export default function ListingCard({ listing }: { listing: Listing }) {
   const h = hash(listing.name);
   const g = h % GRADS.length;
-  const href = `/directory/${listing.slug}`;
-  const pill =
-    listing.tag === 'Verified Pro' ? 'pill-verified' : listing.tag === 'Select' ? 'pill-select' : 'pill-feat';
+  const letters = initials(listing.name);
 
   return (
-    <Link className="acard" href={href}>
+    <a className="acard" href="#">
       <div className="im">
-        {listing.photo ? (
-          <Image
-            src={listing.photo}
-            alt={`${listing.name} — ${listing.category ?? 'cannabis industry listing'}`}
-            fill
-            sizes="(max-width: 760px) 80vw, 300px"
-            style={{ objectFit: 'cover' }}
-            loading="lazy"
-          />
+        <div
+          className="initials"
+          style={{ background: GRADS[g], color: TEXTCOLORS[g] }}
+          aria-hidden
+        >
+          {letters}
+        </div>
+        {listing.tag === 'Select' ? (
+          <span className="pill-select">Select</span>
         ) : (
-          <div
-            className="initials"
-            style={{ background: GRADS[g], color: TEXTCOLORS[g] }}
-            aria-hidden
-          >
-            {initials(listing.name)}
-          </div>
+          <span className="pill-feat">Featured</span>
         )}
-        <span className={pill}>{listing.tag}</span>
       </div>
       <div className="bd">
         <h3>{listing.name}</h3>
@@ -51,12 +43,6 @@ export default function ListingCard({ listing }: { listing: Listing }) {
             <span>{listing.category}</span>
           </div>
         )}
-        {listing.city && listing.state && (
-          <div className="meta">
-            <IconMapPin width={13} height={13} />
-            <span>{listing.city}, {listing.state}</span>
-          </div>
-        )}
         <span className="view">
           View Profile
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -64,6 +50,6 @@ export default function ListingCard({ listing }: { listing: Listing }) {
           </svg>
         </span>
       </div>
-    </Link>
+    </a>
   );
 }

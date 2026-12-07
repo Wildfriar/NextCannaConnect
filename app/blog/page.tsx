@@ -41,7 +41,7 @@ export default function BlogPage() {
         ))}
       </div>
 
-      <Link className="blog-feature" href={`/blog/${featured.slug}`}>
+      <article className="blog-feature">
         <div className="pic">
           <Image
             src={featured.image}
@@ -65,12 +65,12 @@ export default function BlogPage() {
             </span>
           </div>
         </div>
-      </Link>
+      </article>
 
       <h2 style={{ margin: '12px 0 20px' }}>Latest Intelligence</h2>
       <div className="articles">
         {rest.map((a) => (
-          <Link className="article" key={a.slug} href={`/blog/${a.slug}`}>
+          <article className="article" key={a.slug}>
             <div className="pic">
               <Image
                 src={a.image}
@@ -93,7 +93,7 @@ export default function BlogPage() {
                 </span>
               </div>
             </div>
-          </Link>
+          </article>
         ))}
       </div>
 

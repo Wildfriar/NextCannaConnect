@@ -4,9 +4,6 @@ import HomeSearch from '@/components/HomeSearch';
 import CarouselRow from '@/components/CarouselRow';
 import ListingCard from '@/components/ListingCard';
 import CategoryTile from '@/components/CategoryTile';
-import TrustBar from '@/components/TrustBar';
-import LogoWall from '@/components/LogoWall';
-import Testimonials from '@/components/Testimonials';
 import { IconArrow, IconInfinity } from '@/components/Icons';
 import { FEATURED_LISTINGS, CATEGORIES } from '@/lib/data';
 
@@ -23,12 +20,10 @@ export default function HomePage() {
             </h1>
             <p className="lede">Connect with the right partners to grow your cannabis business.</p>
             <HomeSearch />
-            <TrustBar />
           </section>
         </div>
       </div>
       <div className="wrap">
-        <LogoWall />
 
         <CarouselRow
           title="Featured Select Listings"
@@ -61,8 +56,6 @@ export default function HomePage() {
             ))}
           </div>
         </section>
-
-        <Testimonials />
 
         <section className="mission">
           <div>

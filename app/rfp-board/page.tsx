@@ -1,22 +1,14 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { IconLock, IconMapPin, IconClock } from '@/components/Icons';
-import { CATEGORIES, RFPS } from '@/lib/data';
+import { IconLock } from '@/components/Icons';
+import { CATEGORIES } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   title: 'RFP Board — Cannabis Industry Requests for Proposals | NextCanna Connect',
   description:
-    'Browse open cannabis industry RFPs from licensed operators and respond as a verified vendor. Sourcing for flower, packaging, POS, co-packing, consulting and insurance.',
+    'Browse open requests for proposals from cannabis operators and respond as a verified vendor.',
   path: '/rfp-board',
-  keywords: [
-    'cannabis RFP',
-    'cannabis request for proposal',
-    'cannabis vendor RFP',
-    'cannabis sourcing',
-    'cannabis industry RFP board',
-    'cannabis wholesale buyers',
-  ],
 });
 
 export default function RfpBoardPage() {
@@ -35,37 +27,14 @@ export default function RfpBoardPage() {
         ))}
       </div>
 
-      <section className="rfplist" aria-label="Open Requests for Proposals">
-        {RFPS.map((r) => (
-          <article className="rfpcard" key={r.slug}>
-            <div className="rfpcard-top">
-              <span className="rfpcat">{r.category}</span>
-              <span className="rfppost">Posted {r.postedDays}d ago</span>
-            </div>
-            <h3>{r.title}</h3>
-            <p className="rfpsum">{r.summary}</p>
-            <div className="rfpfacts">
-              <span><IconMapPin width={14} height={14} /> {r.state}</span>
-              <span><IconClock width={14} height={14} /> Due {r.dueDate}</span>
-              <span className="budget">{r.budget}</span>
-              <span className="resp">{r.responses} responses</span>
-            </div>
-            <div className="rfpcard-foot">
-              <span className="buyer">{r.buyerType}</span>
-              <Link href="/pricing" className="btn-ot sm">View details →</Link>
-            </div>
-          </article>
-        ))}
-      </section>
-
       <div className="rfp-gate">
         <div className="lock">
           <IconLock />
         </div>
         <h3>RFP Board Access Required</h3>
         <p>
-          Previewing live RFPs above. Upgrade to Select ($19.99/mo) or Verified Pro ($39.99/mo) to view full buyer
-          details, submit proposals, and respond to RFPs in your category.
+          Upgrade to Select ($19.99/mo) or Verified Pro ($39.99/mo) to view and respond to RFPs from buyers in your
+          category.
         </p>
         <div className="row-cta">
           <Link href="/contact" className="btn-ot">
