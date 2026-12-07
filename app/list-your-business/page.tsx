@@ -63,7 +63,7 @@ export default function ListYourBusinessPage() {
       >
         <input type="text" className="hp" name="website" tabIndex={-1} aria-hidden="true" autoComplete="off" />
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px' }}>
+        <div className="lyb-grid">
           <div>
             <label>Business name *</label>
             <input required />

@@ -621,6 +621,9 @@ footer.site {
 .contact-form button[type=submit] { width: 100%; justify-content: center; }
 .hp { position: absolute; left: -9999px; }
 
+.lyb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 760px) { .lyb-grid { grid-template-columns: 1fr; } }
+
 /* ---------- STEPS ---------- */
 .steps3 {
   display: grid;
