@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
-import { CATEGORIES } from '@/lib/data';
+import { ARTICLE_BODIES, CATEGORIES, FEATURED_LISTINGS, RFPS } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -20,5 +20,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'daily',
     priority: 0.8,
   }));
-  return [...base, ...categoryEntries];
+  const listingEntries: MetadataRoute.Sitemap = FEATURED_LISTINGS.map((l) => ({
+    url: `${SITE_URL}/directory/${l.slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
+  const articleEntries: MetadataRoute.Sitemap = Object.keys(ARTICLE_BODIES).map((slug) => ({
+    url: `${SITE_URL}/blog/${slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
+  const rfpEntries: MetadataRoute.Sitemap = RFPS.map((r) => ({
+    url: `${SITE_URL}/rfp-board#${r.slug}`,
+    lastModified: now,
+    changeFrequency: 'daily',
+    priority: 0.5,
+  }));
+  return [...base, ...categoryEntries, ...listingEntries, ...articleEntries, ...rfpEntries];
 }

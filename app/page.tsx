@@ -1,8 +1,12 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import HomeSearch from '@/components/HomeSearch';
 import CarouselRow from '@/components/CarouselRow';
 import ListingCard from '@/components/ListingCard';
 import CategoryTile from '@/components/CategoryTile';
+import TrustBar from '@/components/TrustBar';
+import LogoWall from '@/components/LogoWall';
+import Testimonials from '@/components/Testimonials';
 import { IconArrow, IconInfinity } from '@/components/Icons';
 import { FEATURED_LISTINGS, CATEGORIES } from '@/lib/data';
 
@@ -19,10 +23,12 @@ export default function HomePage() {
             </h1>
             <p className="lede">Connect with the right partners to grow your cannabis business.</p>
             <HomeSearch />
+            <TrustBar />
           </section>
         </div>
       </div>
       <div className="wrap">
+        <LogoWall />
 
         <CarouselRow
           title="Featured Select Listings"
@@ -56,6 +62,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Testimonials />
+
         <section className="mission">
           <div>
             <p className="m-eyebrow">
@@ -75,7 +83,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="quote-card">
-            <div className="qm">“</div>
+            <div className="qm">&ldquo;</div>
             <p className="q">
               The first platform that mirrors the professionalism of traditional finance in the cannabis space.
             </p>
@@ -84,10 +92,15 @@ export default function HomePage() {
         </section>
 
         <div className="split right">
-          <img
-            src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=1600&q=70"
-            alt="Cannabis operators working together"
-          />
+          <div className="spim">
+            <Image
+              src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=1600&q=70"
+              alt="Cannabis operators working together in a professional meeting"
+              fill
+              sizes="(max-width: 980px) 100vw, 60vw"
+              style={{ objectFit: 'cover' }}
+            />
+          </div>
           <div className="pn" style={{ background: 'var(--navy)' }}>
             <h2>
               Run a cannabis business?
@@ -106,10 +119,15 @@ export default function HomePage() {
         </div>
 
         <div className="split">
-          <img
-            src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=70"
-            alt="Cannabis market data and RFP board"
-          />
+          <div className="spim">
+            <Image
+              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=70"
+              alt="Cannabis market data and RFP board for licensed buyers"
+              fill
+              sizes="(max-width: 980px) 100vw, 60vw"
+              style={{ objectFit: 'cover' }}
+            />
+          </div>
           <div className="pn" style={{ background: 'var(--teal)' }}>
             <h2>
               Active buyer demand.

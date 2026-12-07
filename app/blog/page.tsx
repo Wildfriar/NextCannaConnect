@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import NewsletterForm from '@/components/NewsletterForm';
@@ -40,9 +41,16 @@ export default function BlogPage() {
         ))}
       </div>
 
-      <article className="blog-feature">
+      <Link className="blog-feature" href={`/blog/${featured.slug}`}>
         <div className="pic">
-          <img src={featured.image} alt={featured.title} loading="lazy" />
+          <Image
+            src={featured.image}
+            alt={featured.title}
+            fill
+            sizes="(max-width: 980px) 100vw, 60vw"
+            style={{ objectFit: 'cover' }}
+            priority
+          />
         </div>
         <div className="bd">
           <p className="cat">{featured.category}</p>
@@ -57,14 +65,20 @@ export default function BlogPage() {
             </span>
           </div>
         </div>
-      </article>
+      </Link>
 
       <h2 style={{ margin: '12px 0 20px' }}>Latest Intelligence</h2>
       <div className="articles">
         {rest.map((a) => (
-          <article className="article" key={a.slug}>
+          <Link className="article" key={a.slug} href={`/blog/${a.slug}`}>
             <div className="pic">
-              <img src={a.image} alt={a.title} loading="lazy" />
+              <Image
+                src={a.image}
+                alt={a.title}
+                fill
+                sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                style={{ objectFit: 'cover' }}
+              />
               <span className="time">{a.readMin} min read</span>
             </div>
             <div className="bd">
@@ -79,7 +93,7 @@ export default function BlogPage() {
                 </span>
               </div>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
 

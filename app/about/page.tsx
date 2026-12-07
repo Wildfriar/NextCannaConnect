@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IconArrow } from '@/components/Icons';
@@ -21,10 +22,15 @@ export default function AboutPage() {
       </h1>
 
       <div className="split right" style={{ marginTop: 36 }}>
-        <img
-          src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=1600&q=70"
-          alt="Cannabis industry team collaborating"
-        />
+        <div className="spim">
+          <Image
+            src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=1600&q=70"
+            alt="Cannabis industry team collaborating around a table"
+            fill
+            sizes="(max-width: 980px) 100vw, 60vw"
+            style={{ objectFit: 'cover' }}
+          />
+        </div>
         <div className="pn" style={{ background: 'var(--teal)', width: 460 }}>
           <p className="m-eyebrow" style={{ color: 'rgba(255,255,255,0.75)', margin: '0 0 10px' }}>
             The Founder's Perspective

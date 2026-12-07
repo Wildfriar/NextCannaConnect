@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import { CATEGORIES } from '@/lib/data';
 
@@ -13,10 +13,18 @@ const Chev = () => (
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <>
-      <header className="top">
+      <header className={`top${scrolled ? ' scrolled' : ''}`}>
         <div className="wrap hbar">
           <Logo />
           <nav className="main" aria-label="Main">

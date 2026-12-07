@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Category } from '@/lib/data';
 import { CatIcon, IconArrow } from './Icons';
@@ -6,7 +7,14 @@ export default function CategoryTile({ category }: { category: Category }) {
   return (
     <Link className="ctile" href={`/categories#${category.slug}`}>
       <div className="im">
-        <img src={category.image} alt={category.name} loading="lazy" />
+        <Image
+          src={category.image}
+          alt={`${category.name} — cannabis industry category`}
+          fill
+          sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+          style={{ objectFit: 'cover' }}
+          loading="lazy"
+        />
         <div className="cico">
           <CatIcon name={category.icon} />
         </div>
