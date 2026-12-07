@@ -9,17 +9,20 @@ import { FEATURED_LISTINGS, CATEGORIES } from '@/lib/data';
 export default function HomePage() {
   return (
     <>
+      <div className="hero-surface">
+        <div className="wrap">
+          <section className="hero">
+            <p className="kicker">Where Cannabis Operators Connect</p>
+            <h1>
+              Cultivated Partners.
+              <span className="accent">Built for Growth.</span>
+            </h1>
+            <p className="lede">Connect with the right partners to grow your cannabis business.</p>
+            <HomeSearch />
+          </section>
+        </div>
+      </div>
       <div className="wrap">
-        <section className="hero">
-          <p className="kicker">Where Cannabis Operators Connect</p>
-          <h1>
-            Cultivated Partners.
-            <br />
-            Built for Growth.
-          </h1>
-          <p className="lede">Connect with the right partners to grow your cannabis business.</p>
-          <HomeSearch />
-        </section>
 
         <CarouselRow
           title="Featured Select Listings"
