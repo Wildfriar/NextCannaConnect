@@ -15,16 +15,19 @@ export default function Logo() {
           </defs>
           <rect x="0" y="6" width="58" height="58" rx="9.5" fill="#196774" />
           <rect x="0" y="6" width="58" height="58" rx="9.5" fill="url(#nccLogoG)" />
-          {/* C — thick arc, upper end anchored at the N's bottom-right corner, opening to the right */}
+          {/* C — drawn first so the N overlays it from in front. Opening on the right,
+              body on the left, overlapping the N's lower-right at the interlock. */}
           <path
-            d="M 40 48 A 13 13 0 1 1 40 22"
+            d="M 46 41 A 10 10 0 1 0 46 55"
             fill="none"
             stroke="#fff"
-            strokeWidth="6"
+            strokeWidth="5.5"
             strokeLinecap="round"
           />
-          {/* N — filled, drawn on top so the C appears to pass behind its bottom-right */}
-          <path d="M14 48V18h5l16 20V18h5v30h-5L19 28v20z" fill="#fff" />
+          {/* N — compact, upper-left, so its bottom-right corner sits inside the C's
+              upper arm. The N renders on top of the C's left side, producing the
+              interlocking monogram. */}
+          <path d="M10 48V16h5l13 17V16h5v32h-5L15 28v20z" fill="#fff" />
         </svg>
       </span>
     </Link>
