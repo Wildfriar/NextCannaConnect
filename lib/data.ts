@@ -16,7 +16,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Grow systems, lighting, irrigation, nutrients, greenhouse technology, and cultivation consulting.',
     icon: 'sprout',
-    image: 'https://images.unsplash.com/photo-1536819114556-1e10f967fb61?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis growth and cultivation.jpg',
   },
   {
     slug: 'manufacturers-suppliers',
@@ -24,7 +24,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Equipment manufacturers, raw material suppliers, and wholesale product distributors for the cannabis industry.',
     icon: 'factory',
-    image: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis manufacture and supplier.jpg',
   },
   {
     slug: 'extraction-processing',
@@ -32,7 +32,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Extraction equipment, processing technology, concentrate production, and lab services.',
     icon: 'beaker',
-    image: 'https://images.unsplash.com/photo-1532634733-cae1395e440f?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis extraction.jpg',
   },
   {
     slug: 'consultants-advisors',
@@ -40,7 +40,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Industry experts offering strategic advisory, operational consulting, and specialized guidance for cannabis businesses.',
     icon: 'briefcase',
-    image: 'https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=1200&q=70',
+    image: '/consultants and advisors.jpg',
   },
   {
     slug: 'marketing-branding-packaging',
@@ -48,7 +48,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Brand strategy, packaging design, digital marketing, and creative services for cannabis brands.',
     icon: 'package',
-    image: 'https://images.unsplash.com/photo-1600456899121-68eda5705257?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis marketing.jpg',
   },
   {
     slug: 'retail-dispensary',
@@ -56,7 +56,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Dispensary operations, point-of-sale systems, retail design, and customer experience solutions.',
     icon: 'storefront',
-    image: 'https://images.unsplash.com/photo-1603909223429-69bb7101f420?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis retails.jpg',
   },
   {
     slug: 'transportation-logistics',
@@ -64,7 +64,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Licensed cannabis transportation, last-mile delivery, seed-to-sale tracking, and supply chain management.',
     icon: 'truck',
-    image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis transportation.jpg',
   },
   {
     slug: 'testing-science',
@@ -72,7 +72,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Cannabis testing laboratories, R&D services, analytical science, and regulatory compliance testing.',
     icon: 'microscope',
-    image: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis testing.jpg',
   },
   {
     slug: 'compliance-legal',
@@ -80,7 +80,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Licensing, regulatory compliance, legal counsel, and government relations for cannabis operators.',
     icon: 'scale',
-    image: 'https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis finance and compliance.jpg',
   },
   {
     slug: 'technology-software',
@@ -88,7 +88,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Seed-to-sale software, POS systems, inventory management, and cannabis-specific technology solutions.',
     icon: 'cpu',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis technology.jpg',
   },
   {
     slug: 'real-estate-construction',
@@ -96,7 +96,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Cannabis facility design, construction, real estate brokerage, and zoning consultation.',
     icon: 'building',
-    image: 'https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis real estate.jpg',
   },
   {
     slug: 'finance-insurance',
@@ -104,7 +104,7 @@ export const CATEGORIES: Category[] = [
     blurb:
       'Banking, lending, insurance, accounting, and financial services for cannabis businesses.',
     icon: 'bank',
-    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=70',
+    image: '/cannabis consultants.jpg',
   },
 ];
 
@@ -165,18 +165,45 @@ export function hash(s: string): number {
   return h;
 }
 
-export const LISTING_PHOTOS = [
-  'https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1536819114556-1e10f967fb61?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1532634733-cae1395e440f?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1600456899121-68eda5705257?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1603909223429-69bb7101f420?auto=format&fit=crop&w=800&q=70',
-  'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=70',
-];
+// Brand images per listing, matching the live production site. Each URL points
+// at the company's own site (or their press placement on Ganjapreneur). A name
+// absent from this map falls back to an initials tile in ListingCard.
+export const LISTING_IMAGES: Record<string, string> = {
+  'Atmosphere':
+    'https://atmosphere.com/wp-content/uploads/atmosphere-contact.jpg',
+  'oHHo CBD':
+    'https://ganjapreneur.com/wp-content/uploads/2024/10/ohho-cbd-logo.jpg',
+  'Silver Shadow Ventures':
+    'https://ganjapreneur.com/wp-content/uploads/2024/10/Logo-PNG-Main-FIle.png',
+  'Nutrifield':
+    'https://static.wixstatic.com/media/f23fcc_43cc50781fc54c6cac60c18c8397a72a~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_80,enc_avif,quality_auto/NF%20Bottling%20WEB.jpg',
+  'TribeTokes':
+    'https://ganjapreneur.com/wp-content/uploads/2025/10/tribetokesbiz.jpg',
+  'GrowRay Lighting Technologies':
+    'https://www.growray.com/wp-content/uploads/2025/07/GrowRay_Share2.jpg',
+  'AGronomic IQ':
+    'https://agronomiciq.com/wp-content/uploads/2023/11/rooftop-agiq-2-scaled.jpg',
+  'Abstrax':
+    'https://ganjapreneur.com/wp-content/uploads/2024/10/abstrax-logo-lockup-scaled-1.jpg',
+  'Healthy Prelude LLC':
+    'https://www.healthyprelude.com/uploads/b/2ac7ace0-4dbd-11eb-94e2-bf5a07ff1267/healthy%20prelude%20logo.jpg',
+  'OKC Mosquito Militia':
+    'https://www.okcmosquitomilitia.com/wp-content/uploads/2021/05/NaV_oKC-e1621372968368.png',
+  'Bobby Seamoss Gummies':
+    'https://ganjapreneur.com/wp-content/uploads/2025/08/Screenshot-2025-08-19-at-14-59-59-Graffiti-Logo-Clean-for-Google.png-PNG-Image-1500-%C3%97-1500-pixels-%E2%80%94-Scaled-85.png',
+  'Source Colorado':
+    'https://static1.squarespace.com/static/6008b9b9be329d17aac2089c/t/60186b3a99de4312a5e6f72a/1612213058290/WHITESourceVectorLogoFinal.png?format=1500w',
+  'CAKE she hits different':
+    'https://ganjapreneur.com/wp-content/uploads/2024/10/Pink-Fur-Circle-500px.png',
+  'Trym':
+    'https://trym.io/wp-content/uploads/2022/02/Explore_App_mockup_White_Leaves_Oct2-v5-1-2000x1387.png',
+  'Adaptiiv Grow Technologies':
+    'https://cdn.prod.website-files.com/613a3e2ce7c603a7424a10a2/613a3e2ce7c60384a14a10f9_Screen%20Shot%202021-06-03%20at%201.51.15%20AM.png',
+  'Left Coast Wholesale':
+    'https://www.leftcoastwholesale.com/wp-content/uploads/2023/11/LCW_SocialShare3.png',
+  'Botanicare':
+    'https://www.botanicare.com/wp-content/uploads/cropped-Botanicare_logo-mark-drop-512px.png',
+};
 
 export type Plan = {
   slug: 'free' | 'select' | 'verified-pro';

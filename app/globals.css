@@ -45,7 +45,9 @@ body {
 }
 
 /* Warm cream backdrop just for the home hero and the about hero block. */
-.hero-surface { background: var(--cream); }
+.hero-surface { background: var(--cream); position: relative; isolation: isolate; overflow: hidden; }
+.hero-surface > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0.55; }
+.hero-surface::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(250,247,238,0.55) 0%, rgba(250,247,238,0.8) 100%); z-index: -1; }
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; background: none; border: 0; color: inherit; }

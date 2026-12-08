@@ -1,22 +1,45 @@
 import Image from 'next/image';
 import { IconCategory } from './Icons';
 import type { Listing } from '@/lib/data';
-import { hash, LISTING_PHOTOS } from '@/lib/data';
+import { hash, initials, LISTING_IMAGES } from '@/lib/data';
+
+// Brand-safe gradient palettes for listings without a real brand photo on file.
+const GRADS = [
+  'linear-gradient(135deg, #e7efef 0%, #cfdfe0 100%)',
+  'linear-gradient(135deg, #e9efe4 0%, #cfdac3 100%)',
+  'linear-gradient(135deg, #ecebe3 0%, #d6d2c0 100%)',
+  'linear-gradient(135deg, #e6eef2 0%, #c6d3dd 100%)',
+  'linear-gradient(135deg, #f0eadd 0%, #dccda5 100%)',
+];
+const TEXTCOLORS = ['#003320', '#196774', '#333121', '#023E73', '#8a6c1f'];
 
 export default function ListingCard({ listing }: { listing: Listing }) {
-  const photo = LISTING_PHOTOS[hash(listing.name) % LISTING_PHOTOS.length];
+  const photo = LISTING_IMAGES[listing.name];
+  const h = hash(listing.name);
+  const g = h % GRADS.length;
+  const letters = initials(listing.name);
 
   return (
     <a className="acard" href="#">
       <div className="im">
-        <Image
-          src={photo}
-          alt={`${listing.name} — ${listing.category ?? 'cannabis industry'} listing`}
-          fill
-          sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw"
-          style={{ objectFit: 'cover' }}
-          loading="lazy"
-        />
+        {photo ? (
+          <Image
+            src={photo}
+            alt={listing.name}
+            fill
+            sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw"
+            style={{ objectFit: 'cover' }}
+            loading="lazy"
+          />
+        ) : (
+          <div
+            className="initials"
+            style={{ background: GRADS[g], color: TEXTCOLORS[g] }}
+            aria-hidden
+          >
+            {letters}
+          </div>
+        )}
         {listing.tag === 'Select' ? (
           <span className="pill-select">Select</span>
         ) : (

@@ -11,6 +11,15 @@ export default function HomePage() {
   return (
     <>
       <div className="hero-surface">
+        <Image
+          src="/hero-bg.webp"
+          alt=""
+          aria-hidden
+          fill
+          priority
+          sizes="100vw"
+          style={{ objectFit: 'cover', objectPosition: 'center' }}
+        />
         <div className="wrap">
           <section className="hero">
             <p className="kicker">Where Cannabis Operators Connect</p>
@@ -87,8 +96,8 @@ export default function HomePage() {
         <div className="split right">
           <div className="spim">
             <Image
-              src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=1600&q=70"
-              alt="Cannabis operators working together in a professional meeting"
+              src="/mission.jpg"
+              alt="Cannabis cultivation professional"
               fill
               sizes="(max-width: 980px) 100vw, 60vw"
               style={{ objectFit: 'cover' }}
@@ -114,8 +123,8 @@ export default function HomePage() {
         <div className="split">
           <div className="spim">
             <Image
-              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=70"
-              alt="Cannabis market data and RFP board for licensed buyers"
+              src="/cannabis real estate.jpg"
+              alt="Cannabis facility and real estate"
               fill
               sizes="(max-width: 980px) 100vw, 60vw"
               style={{ objectFit: 'cover' }}

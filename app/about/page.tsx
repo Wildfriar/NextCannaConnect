@@ -24,8 +24,8 @@ export default function AboutPage() {
       <div className="split right" style={{ marginTop: 36 }}>
         <div className="spim">
           <Image
-            src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=1600&q=70"
-            alt="Cannabis industry team collaborating around a table"
+            src="/mission.jpg"
+            alt="Cannabis cultivation professional"
             fill
             sizes="(max-width: 980px) 100vw, 60vw"
             style={{ objectFit: 'cover' }}
