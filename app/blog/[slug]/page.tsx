@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import NewsletterForm from '@/components/NewsletterForm';
+import LogoMark from '@/components/LogoMark';
 import { ARTICLES } from '@/lib/data';
 import articleBodies from '@/lib/articles.json';
 import { buildMetadata } from '@/lib/seo';
@@ -105,7 +106,16 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
         <Link href="/blog" style={{ color: 'var(--teal)' }}>Insights</Link> / {article.category}
       </p>
       <h1>{article.title}</h1>
-      <p className="lede">{article.date} · {article.readMin} min read</p>
+      <div className="article-byline">
+        <LogoMark size={40} />
+        <div>
+          <b style={{ color: 'var(--ink)' }}>NextCanna Connect</b>
+          <br />
+          <span style={{ color: 'var(--gray-7)', fontSize: 14 }}>
+            {article.date} · {article.readMin} min read
+          </span>
+        </div>
+      </div>
 
       {article.image && (
         <div className="article-hero">

@@ -318,93 +318,175 @@ export type Article = {
   featured?: boolean;
 };
 
+// 16 weekly articles, released every Monday going back from today.
+// Featured article is the most recent.
 export const ARTICLES: Article[] = [
+  {
+    slug: 'state-cannabis-licensing-guide-2026',
+    title: 'State-by-State Cannabis Licensing Guide — 2026 Edition',
+    excerpt:
+      'Every state that has legalized adult-use or medical cannabis runs its own licensing regime, with different caps, tiers, timelines and merit versus lottery awards. Here is a working map operators can actually plan against.',
+    readMin: 9,
+    date: 'Dec 7, 2026',
+    category: 'Compliance & Legal',
+    image: '/cannabis finance and compliance.jpg',
+    featured: true,
+  },
   {
     slug: 'vet-cannabis-supplier-checklist',
     title: 'How to Vet a Cannabis Supplier — 12-Point Due Diligence Checklist',
     excerpt:
-      'Choosing the wrong cannabis supplier costs more than money. It costs license risk when products fail testing, customer relationships when product quality varies…',
+      'Choosing the wrong cannabis supplier costs more than money. It costs license risk when products fail testing, customer relationships when product quality varies, and operational chaos when shipments arrive late or short.',
     readMin: 8,
-    date: 'Jun 24, 2026',
+    date: 'Nov 30, 2026',
     category: 'Supply Chain',
     image:
       'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1694074868-istock-1422283189.avif',
-    featured: true,
   },
   {
-    slug: 'cannabis-business-insurance',
-    title: 'Cannabis Insurance — Product Liability, Crop, GL Coverage Explained',
+    slug: 'cultivation-ipm-best-practices',
+    title: 'Integrated Pest Management for Commercial Cannabis Cultivation',
     excerpt:
-      'Cannabis businesses face the same risks as any commercial operation — slip-and-falls, product defects, theft, …',
-    readMin: 8,
-    date: 'Jun 24, 2026',
-    category: 'Finance & Banking',
-    image:
-      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706784131-what-is-medical-cannabis.avif',
-  },
-  {
-    slug: 'section-280e-cannabis-tax',
-    title: 'Section 280E Tax Survival Guide for Cannabis Operators',
-    excerpt:
-      'Section 280E of the Internal Revenue Code is the single largest financial burden on legal cannabis businesses …',
+      'A single aphid outbreak or a missed powdery-mildew spot can wipe out a cycle — and every pesticide used on cannabis is heavily restricted. This is how commercial operators keep rooms clean without relying on chemistry.',
     readMin: 7,
-    date: 'Jun 24, 2026',
-    category: 'Finance & Banking',
-    image:
-      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706785236-cannabis-cultivation-licences-faqs.avif',
-  },
-  {
-    slug: 'cannabis-extraction-methods',
-    title: 'Cannabis Extraction Methods Compared — CO2, Hydrocarbon, Ethanol, Rosin',
-    excerpt:
-      'Cannabis extraction transforms biomass into the concentrates, vape oils, edibles, and topicals that drive the …',
-    readMin: 7,
-    date: 'Jun 24, 2026',
-    category: 'Extraction & Processing',
-    image:
-      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706784413-can-you-legally-grow-medical-cannabis-in-the-uk.avif',
-  },
-  {
-    slug: 'cannabis-packaging-compliance',
-    title: 'Cannabis Packaging Compliance — Child-Resistant Requirements by State',
-    excerpt:
-      'Cannabis packaging is one of the most frequently cited compliance failures in regulatory audits. Penalties ran…',
-    readMin: 6,
-    date: 'Jun 24, 2026',
-    category: 'Compliance & Legal',
-    image: 'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/images-3.png',
-  },
-  {
-    slug: 'cannabis-dispensary-pos',
-    title: "Cannabis Dispensary POS Systems — 2026 Buyer's Guide",
-    excerpt:
-      'The point-of-sale system is the operational heart of every dispensary. It enforces purchase limits, verifies a…',
-    readMin: 7,
-    date: 'Jun 24, 2026',
-    category: 'Technology',
-    image: 'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/COVA-POS-2020.jpeg',
+    date: 'Nov 23, 2026',
+    category: 'Cultivation & Growing',
+    image: '/cannabis growth and cultivation.jpg',
   },
   {
     slug: 'cannabis-banking-dispensaries',
     title: 'Cannabis Banking 2026 — Best Banks & Payment Processors for Dispensaries',
     excerpt:
-      'Cannabis remains federally illegal under the Controlled Substances Act, which means every dispensary in Americ…',
+      'Cannabis remains federally illegal under the Controlled Substances Act, which means every dispensary in America is still unbanked by the four largest retail banks.',
     readMin: 6,
-    date: 'Jun 24, 2026',
+    date: 'Nov 16, 2026',
     category: 'Finance & Banking',
     image:
       'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/Dispensary-Payment-Processing.jpg',
   },
   {
+    slug: 'cannabis-labor-compliance',
+    title: 'Cannabis Labor Compliance — Labor Peace Agreements, Overtime, and Classification',
+    excerpt:
+      'Several licensing states now condition a cannabis license on a labor peace agreement with a bona fide union. Operators who treat this as a form-filling exercise end up renegotiating under duress.',
+    readMin: 8,
+    date: 'Nov 9, 2026',
+    category: 'Operations',
+    image: '/consultants and advisors.jpg',
+  },
+  {
+    slug: 'cannabis-extraction-methods',
+    title: 'Cannabis Extraction Methods Compared — CO2, Hydrocarbon, Ethanol, Rosin',
+    excerpt:
+      'Cannabis extraction transforms biomass into the concentrates, vape oils, edibles, and topicals that drive the majority of category revenue in mature markets.',
+    readMin: 7,
+    date: 'Nov 2, 2026',
+    category: 'Extraction & Processing',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706784413-can-you-legally-grow-medical-cannabis-in-the-uk.avif',
+  },
+  {
+    slug: 'dispensary-loyalty-programs',
+    title: 'Dispensary Loyalty Programs That Actually Move Average Ticket',
+    excerpt:
+      'Discount-stacking burns margin and trains customers to wait for deals. Here is what the dispensary groups that run disciplined, high-retention loyalty programs do differently — and how to measure whether yours is working.',
+    readMin: 6,
+    date: 'Oct 26, 2026',
+    category: 'Operations',
+    image: '/cannabis retails.jpg',
+  },
+  {
     slug: 'best-seed-to-sale-software',
     title: 'Seed-to-Sale Software Compared — Metrc, BioTrack, Flowhub for Operators',
     excerpt:
-      'Every cannabis plant grown commercially in a regulated state must be tracked from clone to consumer through st…',
+      'Every cannabis plant grown commercially in a regulated state must be tracked from clone to consumer through state-mandated seed-to-sale systems.',
     readMin: 7,
-    date: 'Jun 24, 2026',
+    date: 'Oct 19, 2026',
     category: 'Technology',
     image:
       'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/Cova-Cannabis-Compliant-POS-Missouri.webp',
+  },
+  {
+    slug: 'hemp-vs-cannabis-interstate-commerce',
+    title: 'Hemp vs Cannabis — The Interstate Commerce Question in 2026',
+    excerpt:
+      'The 2018 Farm Bill opened up intoxicating hemp-derived cannabinoids to ship across state lines, and the 2024 reforms did not close the gap. Operators and buyers need a clear framework for what is legal to move where.',
+    readMin: 8,
+    date: 'Oct 12, 2026',
+    category: 'Regulatory Updates',
+    image: '/cannabis finance and compliance.jpg',
+  },
+  {
+    slug: 'cannabis-packaging-compliance',
+    title: 'Cannabis Packaging Compliance — Child-Resistant Requirements by State',
+    excerpt:
+      'Cannabis packaging is one of the most frequently cited compliance failures in regulatory audits. Penalties range from fines to license suspension for repeat violations.',
+    readMin: 6,
+    date: 'Oct 5, 2026',
+    category: 'Compliance & Legal',
+    image: 'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/images-3.png',
+  },
+  {
+    slug: 'vetting-cannabis-3pl',
+    title: 'How to Vet a Cannabis 3PL — Distribution, Insurance, and Chain of Custody',
+    excerpt:
+      'A 3PL partner is a license risk multiplier. Pick one that breaks chain of custody, loses a shipment, or shows up unlicensed and the manifest trail goes straight back to you.',
+    readMin: 7,
+    date: 'Sep 28, 2026',
+    category: 'Supply Chain',
+    image: '/cannabis transportation.jpg',
+  },
+  {
+    slug: 'cannabis-business-insurance',
+    title: 'Cannabis Insurance — Product Liability, Crop, GL Coverage Explained',
+    excerpt:
+      'Cannabis businesses face the same risks as any commercial operation — slip-and-falls, product defects, theft, fire — but most carriers will not touch the industry, which leaves operators under-covered.',
+    readMin: 8,
+    date: 'Sep 21, 2026',
+    category: 'Finance & Banking',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706784131-what-is-medical-cannabis.avif',
+  },
+  {
+    slug: 'cannabis-trademark-ip-protection',
+    title: 'Protecting a Cannabis Brand Without Federal Trademark Protection',
+    excerpt:
+      'The USPTO still refuses trademarks on goods in violation of the Controlled Substances Act. Here is the playbook brand operators actually use — state marks, ancillary classes, common-law rights, and the long game on federal filings.',
+    readMin: 7,
+    date: 'Sep 14, 2026',
+    category: 'Compliance & Legal',
+    image: '/cannabis marketing.jpg',
+  },
+  {
+    slug: 'cannabis-dispensary-pos',
+    title: "Cannabis Dispensary POS Systems — 2026 Buyer's Guide",
+    excerpt:
+      'The point-of-sale system is the operational heart of every dispensary. It enforces purchase limits, verifies age, reports to the state, and moves inventory off the shelf.',
+    readMin: 7,
+    date: 'Sep 7, 2026',
+    category: 'Technology',
+    image: 'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/COVA-POS-2020.jpeg',
+  },
+  {
+    slug: 'indoor-cultivation-energy-efficiency',
+    title: 'Energy Efficiency in Indoor Cannabis Cultivation — LEDs, HVAC and Rebates',
+    excerpt:
+      'Indoor cannabis consumes 10x the electricity per square foot of a commercial office. In some utility territories the cost of power is the single largest line item on the P&L. Here is where operators are actually cutting it.',
+    readMin: 7,
+    date: 'Aug 31, 2026',
+    category: 'Cultivation & Growing',
+    image: '/cannabis growth and cultivation.jpg',
+  },
+  {
+    slug: 'section-280e-cannabis-tax',
+    title: 'Section 280E Tax Survival Guide for Cannabis Operators',
+    excerpt:
+      'Section 280E of the Internal Revenue Code is the single largest financial burden on legal cannabis businesses — it denies deductions for ordinary business expenses on anything trafficking a Schedule I substance.',
+    readMin: 7,
+    date: 'Aug 24, 2026',
+    category: 'Finance & Banking',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706785236-cannabis-cultivation-licences-faqs.avif',
   },
 ];
 

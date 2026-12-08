@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import NewsletterForm from '@/components/NewsletterForm';
+import LogoMark from '@/components/LogoMark';
 import { ARTICLES, BLOG_CATEGORIES } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 
@@ -57,7 +58,7 @@ export default function BlogPage() {
           <h2>{featured.title}</h2>
           <p className="ex">{featured.excerpt}</p>
           <div className="by">
-            <span className="av">N</span>
+            <LogoMark size={36} />
             <span>
               <b style={{ color: 'var(--ink)' }}>NextCanna Connect</b>
               <br />
@@ -85,7 +86,7 @@ export default function BlogPage() {
               <h3>{a.title}</h3>
               <p>{a.excerpt}</p>
               <div className="by">
-                <span className="av">N</span>
+                <LogoMark size={28} />
                 <span>
                   <b style={{ color: 'var(--ink)' }}>NextCanna Connect</b>
                   <br />

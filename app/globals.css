@@ -1001,3 +1001,11 @@ header.top.scrolled { box-shadow: 0 6px 20px rgba(0, 51, 32, 0.08); background: 
   font-size: 14px;
   line-height: 1.5;
 }
+
+/* Blog article detail: author byline */
+.article-byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
