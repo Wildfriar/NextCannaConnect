@@ -104,7 +104,7 @@ export default async function VendorPage({ params }: { params: Params }) {
         </section>
       )}
 
-      {(v.website || v.email || v.phone || v.statesServed?.length) && (
+      {(v.website || v.email || v.phone || v.statesServed?.length || v.serviceArea || v.foundedYear || v.secondaryCategory || v.licenseNumber) && (
         <section className="vendor-section">
           <h2>Get in touch</h2>
           <dl className="vendor-dl">
@@ -128,6 +128,26 @@ export default async function VendorPage({ params }: { params: Params }) {
                 <dd><a href={`tel:${v.phone.replace(/[^\d+]/g, '')}`}>{v.phone}</a></dd>
               </>
             )}
+            {v.foundedYear && (
+              <>
+                <dt>Founded</dt>
+                <dd>{v.foundedYear}</dd>
+              </>
+            )}
+            {v.secondaryCategory && (
+              <>
+                <dt>Also in</dt>
+                <dd>
+                  {CATEGORIES.find((c) => c.slug === v.secondaryCategory)?.name ?? v.secondaryCategory}
+                </dd>
+              </>
+            )}
+            {v.serviceArea && (
+              <>
+                <dt>Service area</dt>
+                <dd>{v.serviceArea}</dd>
+              </>
+            )}
             {v.statesServed && v.statesServed.length > 0 && (
               <>
                 <dt>States served</dt>
@@ -138,6 +158,16 @@ export default async function VendorPage({ params }: { params: Params }) {
               <>
                 <dt>Services</dt>
                 <dd>{v.serviceTags.join(', ')}</dd>
+              </>
+            )}
+            {v.licenseNumber && (
+              <>
+                <dt>License</dt>
+                <dd>
+                  {v.licenseNumber}
+                  {v.licenseType && ` · ${v.licenseType}`}
+                  {v.licenseStatus && ` · ${v.licenseStatus}`}
+                </dd>
               </>
             )}
           </dl>

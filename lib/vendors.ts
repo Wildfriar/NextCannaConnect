@@ -16,10 +16,14 @@ export type Vendor = {
   name: string;
   tier: 'free' | 'select' | 'elite';
   category: string;
+  secondaryCategory?: string;
   location?: VendorLocation;
   shortDescription?: string;
   fullDescription?: string;
   serviceTags?: string[];
+  serviceArea?: string;
+  statesServed?: string[];
+  foundedYear?: number | string;
   logoPlaceholder?: string;
   logoColor?: string;
   logoUrl?: string;
@@ -30,7 +34,9 @@ export type Vendor = {
   linkedinUrl?: string;
   instagramUrl?: string;
   youtubeUrl?: string;
-  statesServed?: string[];
+  licenseNumber?: string;
+  licenseType?: string;
+  licenseStatus?: string;
 };
 
 export const VENDORS: Vendor[] = vendorsData as Vendor[];
