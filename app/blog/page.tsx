@@ -28,7 +28,7 @@ export default function BlogPage() {
         <Link href="#newsletter" className="btn-tl">
           Subscribe Now
         </Link>
-        <Link href="/categories" className="btn-ot">
+        <Link href="/directory" className="btn-ot">
           Explore Directory
         </Link>
       </div>

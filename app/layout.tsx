@@ -52,7 +52,7 @@ const websiteLd = {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/categories?q={search_term_string}`,
+      urlTemplate: `${SITE_URL}/directory?q={search_term_string}`,
     },
     'query-input': 'required name=search_term_string',
   },

@@ -8,7 +8,7 @@ export const metadata: Metadata = buildMetadata({
   title: 'Directory & Categories | NextCanna Connect',
   description:
     'Browse the full NextCanna Connect marketplace through our specialized product and operational classifications. Expertly curated for rapid sourcing.',
-  path: '/categories',
+  path: '/directory',
 });
 
 export default function CategoriesPage() {

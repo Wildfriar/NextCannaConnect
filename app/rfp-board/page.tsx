@@ -37,7 +37,7 @@ export default function RfpBoardPage() {
           category.
         </p>
         <div className="row-cta">
-          <Link href="/contact" className="btn-ot">
+          <Link href="/signin" className="btn-ot">
             Sign In
           </Link>
           <Link href="/pricing" className="btn-tl">

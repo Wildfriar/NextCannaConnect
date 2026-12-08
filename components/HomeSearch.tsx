@@ -17,7 +17,7 @@ export default function HomeSearch() {
         const params = new URLSearchParams();
         if (cat) params.set('category', cat);
         if (state) params.set('state', state);
-        window.location.href = `/categories${params.toString() ? '?' + params.toString() : ''}`;
+        window.location.href = `/directory${params.toString() ? '?' + params.toString() : ''}`;
       }}
     >
       <label className="sel">

@@ -18,7 +18,7 @@ export default function Footer() {
           <div className="fgrid">
             <div>
               <h4>Platform</h4>
-              <Link href="/categories">Directory</Link>
+              <Link href="/directory">Directory</Link>
               <Link href="/rfp-board">RFP Board</Link>
               <Link href="/pricing">Pricing</Link>
               <Link href="/blog">Blog</Link>
@@ -31,10 +31,10 @@ export default function Footer() {
             </div>
             <div>
               <h4>Legal</h4>
-              <Link href="#">Privacy Policy</Link>
-              <Link href="#">Terms &amp; Conditions</Link>
-              <Link href="#">Disclaimer</Link>
-              <Link href="#">Cookie Policy</Link>
+              <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/terms">Terms &amp; Conditions</Link>
+              <Link href="/disclaimer">Disclaimer</Link>
+              <Link href="/cookie-policy">Cookie Policy</Link>
             </div>
             <div>
               <h4>Resources</h4>
@@ -56,7 +56,7 @@ export default function Footer() {
             {Array.from({ length: 4 }).map((_, col) => (
               <div key={col}>
                 {CATEGORIES.slice(col * 3, col * 3 + 3).map((c) => (
-                  <Link key={c.slug} href={`/categories#${c.slug}`}>
+                  <Link key={c.slug} href={`/directory/${c.slug}`}>
                     {c.name}
                   </Link>
                 ))}
@@ -70,10 +70,10 @@ export default function Footer() {
             <span>© 2026 NextCanna Connect. All Rights Reserved.</span>
           </div>
           <nav>
-            <Link href="#">Privacy Policy</Link>
-            <Link href="#">Terms &amp; Conditions</Link>
-            <Link href="#">Disclaimer</Link>
-            <Link href="#">Cookie Policy</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms &amp; Conditions</Link>
+            <Link href="/disclaimer">Disclaimer</Link>
+            <Link href="/cookie-policy">Cookie Policy</Link>
           </nav>
         </div>
         <p className="fdis">

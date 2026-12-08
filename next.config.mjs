@@ -14,14 +14,15 @@ const nextConfig = {
       { protocol: 'https', hostname: 'cdn.prod.website-files.com' },
       { protocol: 'https', hostname: 'www.leftcoastwholesale.com' },
       { protocol: 'https', hostname: 'www.botanicare.com' },
+      { protocol: 'https', hostname: 'cdn.shopify.com' },
+      { protocol: 'https', hostname: 'images.squarespace-cdn.com' },
+      { protocol: 'https', hostname: 'steamovap.com' },
     ],
   },
   async redirects() {
     return [
-      // Preserve legacy SEO value from the previous site structure.
-      { source: '/directory', destination: '/categories', permanent: true },
-      { source: '/directory/:slug*', destination: '/categories', permanent: true },
-      { source: '/signup', destination: '/list-your-business', permanent: true },
+      { source: '/categories', destination: '/directory', permanent: true },
+      { source: '/categories/:slug*', destination: '/directory/:slug*', permanent: true },
     ];
   },
 };

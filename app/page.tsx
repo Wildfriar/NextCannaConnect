@@ -38,7 +38,7 @@ export default function HomePage() {
           title="Featured Select Listings"
           subtitle="Select partners currently active in the marketplace."
           ads
-          seeAllHref="/categories"
+          seeAllHref="/directory"
           seeAllLabel="See All"
         >
           {FEATURED_LISTINGS.map((l) => (
@@ -55,7 +55,7 @@ export default function HomePage() {
                 for rapid sourcing.
               </p>
             </div>
-            <Link href="/categories" className="seeall">
+            <Link href="/directory" className="seeall">
               View All Categories
             </Link>
           </div>

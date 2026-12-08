@@ -1,7 +1,9 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { IconCategory } from './Icons';
 import type { Listing } from '@/lib/data';
 import { hash, initials, LISTING_IMAGES } from '@/lib/data';
+import { vendorByName } from '@/lib/vendors';
 
 // Brand-safe gradient palettes for listings without a real brand photo on file.
 const GRADS = [
@@ -15,12 +17,14 @@ const TEXTCOLORS = ['#003320', '#196774', '#333121', '#023E73', '#8a6c1f'];
 
 export default function ListingCard({ listing }: { listing: Listing }) {
   const photo = LISTING_IMAGES[listing.name];
+  const vendor = vendorByName(listing.name);
+  const href = vendor ? `/vendor/${vendor.slug}` : '/directory';
   const h = hash(listing.name);
   const g = h % GRADS.length;
   const letters = initials(listing.name);
 
   return (
-    <a className="acard" href="#">
+    <Link className="acard" href={href}>
       <div className="im">
         {photo ? (
           <Image
@@ -61,6 +65,6 @@ export default function ListingCard({ listing }: { listing: Listing }) {
           </svg>
         </span>
       </div>
-    </a>
+    </Link>
   );
 }

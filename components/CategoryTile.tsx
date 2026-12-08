@@ -5,7 +5,7 @@ import { CatIcon, IconArrow } from './Icons';
 
 export default function CategoryTile({ category }: { category: Category }) {
   return (
-    <Link className="ctile" href={`/categories#${category.slug}`}>
+    <Link className="ctile" href={`/directory/${category.slug}`}>
       <div className="im">
         <Image
           src={category.image}

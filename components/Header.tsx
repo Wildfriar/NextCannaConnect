@@ -29,12 +29,13 @@ export default function Header() {
           <Logo />
           <nav className="main" aria-label="Main">
             <div className="nv">
-              <button type="button">
-                Categories <Chev />
-              </button>
+              <Link href="/directory">
+                Directory <Chev />
+              </Link>
               <div className="dd" style={{ minWidth: 280 }}>
+                <Link href="/directory">All categories</Link>
                 {CATEGORIES.map((c) => (
-                  <Link key={c.slug} href={`/categories#${c.slug}`}>
+                  <Link key={c.slug} href={`/directory/${c.slug}`}>
                     {c.name}
                   </Link>
                 ))}
@@ -57,7 +58,7 @@ export default function Header() {
             </div>
           </nav>
           <div className="hcta">
-            <Link href="/contact" className="btn-ghost">
+            <Link href="/signin" className="btn-ghost">
               Sign In
             </Link>
             <Link href="/list-your-business" className="btn-tl">
@@ -81,14 +82,14 @@ export default function Header() {
         </div>
       </header>
       <div className={`mnav${open ? ' on' : ''}`} aria-hidden={!open}>
-        <Link href="/categories" onClick={() => setOpen(false)}>Categories</Link>
+        <Link href="/directory" onClick={() => setOpen(false)}>Directory</Link>
         <Link href="/rfp-board" onClick={() => setOpen(false)}>RFP Board</Link>
         <Link href="/pricing" onClick={() => setOpen(false)}>Pricing</Link>
         <Link href="/blog" onClick={() => setOpen(false)}>Blog</Link>
         <Link href="/about" onClick={() => setOpen(false)}>About</Link>
         <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
         <div className="mcta">
-          <Link href="/contact" className="btn-ot" onClick={() => setOpen(false)} style={{ flex: 1, textAlign: 'center' }}>
+          <Link href="/signin" className="btn-ot" onClick={() => setOpen(false)} style={{ flex: 1, textAlign: 'center' }}>
             Sign In
           </Link>
           <Link href="/list-your-business" className="btn-tl" onClick={() => setOpen(false)} style={{ flex: 1, justifyContent: 'center' }}>
