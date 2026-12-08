@@ -322,85 +322,91 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
-    slug: 'vet-cannabis-supplier',
+    slug: 'vet-cannabis-supplier-checklist',
     title: 'How to Vet a Cannabis Supplier — 12-Point Due Diligence Checklist',
     excerpt:
       'Choosing the wrong cannabis supplier costs more than money. It costs license risk when products fail testing, customer relationships when product quality varies…',
     readMin: 8,
     date: 'Jun 24, 2026',
     category: 'Supply Chain',
-    image: 'https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=1200&q=70',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1694074868-istock-1422283189.avif',
     featured: true,
   },
   {
-    slug: 'cannabis-insurance',
+    slug: 'cannabis-business-insurance',
     title: 'Cannabis Insurance — Product Liability, Crop, GL Coverage Explained',
     excerpt:
       'Cannabis businesses face the same risks as any commercial operation — slip-and-falls, product defects, theft, …',
     readMin: 8,
     date: 'Jun 24, 2026',
     category: 'Finance & Banking',
-    image: 'https://images.unsplash.com/photo-1589578527966-fdac0f44566c?auto=format&fit=crop&w=1200&q=70',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706784131-what-is-medical-cannabis.avif',
   },
   {
-    slug: '280e-survival',
+    slug: 'section-280e-cannabis-tax',
     title: 'Section 280E Tax Survival Guide for Cannabis Operators',
     excerpt:
       'Section 280E of the Internal Revenue Code is the single largest financial burden on legal cannabis businesses …',
     readMin: 7,
     date: 'Jun 24, 2026',
     category: 'Finance & Banking',
-    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=70',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706785236-cannabis-cultivation-licences-faqs.avif',
   },
   {
-    slug: 'extraction-methods',
+    slug: 'cannabis-extraction-methods',
     title: 'Cannabis Extraction Methods Compared — CO2, Hydrocarbon, Ethanol, Rosin',
     excerpt:
       'Cannabis extraction transforms biomass into the concentrates, vape oils, edibles, and topicals that drive the …',
     readMin: 7,
     date: 'Jun 24, 2026',
     category: 'Extraction & Processing',
-    image: 'https://images.unsplash.com/photo-1532634733-cae1395e440f?auto=format&fit=crop&w=1200&q=70',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/1706784413-can-you-legally-grow-medical-cannabis-in-the-uk.avif',
   },
   {
-    slug: 'packaging-compliance',
+    slug: 'cannabis-packaging-compliance',
     title: 'Cannabis Packaging Compliance — Child-Resistant Requirements by State',
     excerpt:
       'Cannabis packaging is one of the most frequently cited compliance failures in regulatory audits. Penalties ran…',
     readMin: 6,
     date: 'Jun 24, 2026',
     category: 'Compliance & Legal',
-    image: 'https://images.unsplash.com/photo-1600456899121-68eda5705257?auto=format&fit=crop&w=1200&q=70',
+    image: 'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/images-3.png',
   },
   {
-    slug: 'pos-buyers-guide',
+    slug: 'cannabis-dispensary-pos',
     title: "Cannabis Dispensary POS Systems — 2026 Buyer's Guide",
     excerpt:
       'The point-of-sale system is the operational heart of every dispensary. It enforces purchase limits, verifies a…',
     readMin: 7,
     date: 'Jun 24, 2026',
     category: 'Technology',
-    image: 'https://images.unsplash.com/photo-1603909223429-69bb7101f420?auto=format&fit=crop&w=1200&q=70',
+    image: 'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/COVA-POS-2020.jpeg',
   },
   {
-    slug: 'cannabis-banking',
+    slug: 'cannabis-banking-dispensaries',
     title: 'Cannabis Banking 2026 — Best Banks & Payment Processors for Dispensaries',
     excerpt:
       'Cannabis remains federally illegal under the Controlled Substances Act, which means every dispensary in Americ…',
     readMin: 6,
     date: 'Jun 24, 2026',
     category: 'Finance & Banking',
-    image: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=70',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/Dispensary-Payment-Processing.jpg',
   },
   {
-    slug: 'seed-to-sale',
+    slug: 'best-seed-to-sale-software',
     title: 'Seed-to-Sale Software Compared — Metrc, BioTrack, Flowhub for Operators',
     excerpt:
       'Every cannabis plant grown commercially in a regulated state must be tracked from clone to consumer through st…',
     readMin: 7,
     date: 'Jun 24, 2026',
     category: 'Technology',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=70',
+    image:
+      'https://wp.nextcannaconnect.com/wp-content/uploads/2026/06/Cova-Cannabis-Compliant-POS-Missouri.webp',
   },
 ];
 

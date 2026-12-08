@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
 import { CATEGORIES } from '@/lib/data';
 import { VENDORS } from '@/lib/vendors';
+import { ARTICLES } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -31,5 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'weekly',
     priority: 0.6,
   }));
-  return [...base, ...categoryEntries, ...vendorEntries];
+  const articleEntries: MetadataRoute.Sitemap = ARTICLES.map((a) => ({
+    url: `${SITE_URL}/blog/${a.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+  return [...base, ...categoryEntries, ...vendorEntries, ...articleEntries];
 }

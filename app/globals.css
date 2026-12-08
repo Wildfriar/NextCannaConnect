@@ -360,9 +360,9 @@ nav.main { display: flex; align-items: center; gap: 2px; margin-left: 10px; }
   color: #fff;
   z-index: 1;
 }
-.split .pn h2 { font: 500 30px/1.15 var(--serif); font-style: italic; margin: 0 0 14px; letter-spacing: -0.01em; }
-.split .pn p { font: 400 15px/1.65 var(--inter); margin: 0 0 6px; }
-.split .pn b { font-weight: 700; }
+.split .pn h2 { font: 500 30px/1.15 var(--serif); font-style: italic; margin: 0 0 14px; letter-spacing: -0.01em; color: #fff; }
+.split .pn p { font: 400 15px/1.65 var(--inter); margin: 0 0 6px; color: #fff; }
+.split .pn b { font-weight: 700; color: #fff; }
 .split.right > img, .split.right > .spim { inset: 0 0 0 423px; width: calc(100% - 423px); }
 .split.right .pn { left: 0; right: auto; }
 
@@ -872,3 +872,31 @@ header.top.scrolled { box-shadow: 0 6px 20px rgba(0, 51, 32, 0.08); background: 
 .page.legal p { color: var(--gray-7); line-height: 1.65; margin: 0 0 14px; max-width: 760px; }
 .page.legal ul { margin: 0 0 16px; padding-left: 22px; }
 .page.legal li { color: var(--gray-7); line-height: 1.65; margin: 0 0 6px; }
+
+/* ---------- ARTICLE PAGE ---------- */
+.article-page { max-width: 960px; }
+.article-hero {
+  position: relative;
+  aspect-ratio: 16/8;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f0ede3;
+  margin: 20px 0 32px;
+}
+.article-body { max-width: 760px; }
+.article-body h2 { font: 400 28px/1.25 var(--sora); color: var(--ink); margin: 32px 0 14px; }
+.article-body h3 { font: 600 20px var(--sora); color: var(--ink); margin: 28px 0 10px; }
+.article-body h4 { font: 600 16px var(--inter); color: var(--ink); margin: 22px 0 8px; }
+.article-body p { color: var(--gray-7); line-height: 1.7; margin: 0 0 16px; font-size: 17px; }
+.article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 24px; }
+.article-body li { color: var(--gray-7); line-height: 1.65; margin: 0 0 8px; font-size: 17px; }
+.article-body blockquote {
+  margin: 24px 0;
+  padding: 16px 22px;
+  border-left: 3px solid var(--gold);
+  background: #faf6ea;
+  color: var(--ink);
+  font-style: italic;
+}
+.article-body strong { color: var(--ink); font-weight: 600; }
+.article-share { display: flex; gap: 12px; flex-wrap: wrap; margin: 40px 0 0; }

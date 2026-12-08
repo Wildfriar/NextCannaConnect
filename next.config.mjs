@@ -17,6 +17,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'cdn.shopify.com' },
       { protocol: 'https', hostname: 'images.squarespace-cdn.com' },
       { protocol: 'https', hostname: 'steamovap.com' },
+      { protocol: 'https', hostname: 'wp.nextcannaconnect.com' },
     ],
   },
   async redirects() {
