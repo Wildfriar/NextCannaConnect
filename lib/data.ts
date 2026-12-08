@@ -311,6 +311,12 @@ export type Article = {
   slug: string;
   title: string;
   excerpt: string;
+  /** SEO meta description. Keep under ~160 chars. Falls back to excerpt. */
+  metaDescription?: string;
+  /** Per-article keyword set used for <meta keywords> and Article JSON-LD. */
+  keywords?: string[];
+  /** Related article slugs for internal linking. */
+  related?: string[];
   readMin: number;
   date: string;
   category: string;
@@ -326,6 +332,19 @@ export const ARTICLES: Article[] = [
     title: 'State-by-State Cannabis Licensing Guide — 2026 Edition',
     excerpt:
       'Every state that has legalized adult-use or medical cannabis runs its own licensing regime, with different caps, tiers, timelines and merit versus lottery awards. Here is a working map operators can actually plan against.',
+    metaDescription:
+      'The 2026 cannabis license map: open merit vs capped lottery states, social-equity rules, LPA requirements, application checklist, common disqualifiers, and when state rules shift mid-cycle.',
+    keywords: [
+      'cannabis licensing guide 2026',
+      'state cannabis license',
+      'cannabis license application',
+      'cannabis social equity license',
+      'adult-use cannabis licensing',
+      'cannabis license lottery',
+      'cannabis merit application',
+      'cannabis labor peace agreement',
+    ],
+    related: ['cannabis-trademark-ip-protection', 'cannabis-labor-compliance', 'cannabis-packaging-compliance'],
     readMin: 9,
     date: 'Dec 7, 2026',
     category: 'Compliance & Legal',
@@ -337,6 +356,19 @@ export const ARTICLES: Article[] = [
     title: 'How to Vet a Cannabis Supplier — 12-Point Due Diligence Checklist',
     excerpt:
       'Choosing the wrong cannabis supplier costs more than money. It costs license risk when products fail testing, customer relationships when product quality varies, and operational chaos when shipments arrive late or short.',
+    metaDescription:
+      'A 12-point cannabis supplier due-diligence checklist: license verification, COAs, insurance, chain of custody, capacity, references and the paperwork you need before the first PO.',
+    keywords: [
+      'cannabis supplier due diligence',
+      'how to vet cannabis supplier',
+      'cannabis wholesale checklist',
+      'cannabis COA verification',
+      'cannabis supply chain compliance',
+      'cannabis vendor vetting',
+      'cannabis sourcing',
+      'cannabis procurement checklist',
+    ],
+    related: ['vetting-cannabis-3pl', 'cannabis-packaging-compliance', 'cannabis-banking-dispensaries'],
     readMin: 8,
     date: 'Nov 30, 2026',
     category: 'Supply Chain',
@@ -348,6 +380,19 @@ export const ARTICLES: Article[] = [
     title: 'Integrated Pest Management for Commercial Cannabis Cultivation',
     excerpt:
       'A single aphid outbreak or a missed powdery-mildew spot can wipe out a cycle — and every pesticide used on cannabis is heavily restricted. This is how commercial operators keep rooms clean without relying on chemistry.',
+    metaDescription:
+      'Integrated pest management for commercial cannabis cultivation: prevention, scouting, biological controls, approved-pesticide reality, and the records regulators actually ask for.',
+    keywords: [
+      'cannabis IPM',
+      'integrated pest management cannabis',
+      'cannabis spider mites',
+      'cannabis powdery mildew',
+      'cannabis russet mites',
+      'cannabis biological pest control',
+      'approved cannabis pesticides',
+      'commercial cannabis cultivation',
+    ],
+    related: ['indoor-cultivation-energy-efficiency', 'cannabis-extraction-methods', 'best-seed-to-sale-software'],
     readMin: 7,
     date: 'Nov 23, 2026',
     category: 'Cultivation & Growing',
@@ -358,6 +403,19 @@ export const ARTICLES: Article[] = [
     title: 'Cannabis Banking 2026 — Best Banks & Payment Processors for Dispensaries',
     excerpt:
       'Cannabis remains federally illegal under the Controlled Substances Act, which means every dispensary in America is still unbanked by the four largest retail banks.',
+    metaDescription:
+      'Cannabis banking in 2026: which banks actually take dispensary accounts, how FinCEN reporting works, payment processor options, and the cash-handling playbook for licensed operators.',
+    keywords: [
+      'cannabis banking',
+      'dispensary bank account',
+      'cannabis payment processor',
+      'cannabis FinCEN',
+      'cannabis merchant services',
+      'marijuana bank',
+      'SAFE Banking Act',
+      'cannabis cash management',
+    ],
+    related: ['cannabis-business-insurance', 'section-280e-cannabis-tax', 'cannabis-dispensary-pos'],
     readMin: 6,
     date: 'Nov 16, 2026',
     category: 'Finance & Banking',
@@ -369,6 +427,19 @@ export const ARTICLES: Article[] = [
     title: 'Cannabis Labor Compliance — Labor Peace Agreements, Overtime, and Classification',
     excerpt:
       'Several licensing states now condition a cannabis license on a labor peace agreement with a bona fide union. Operators who treat this as a form-filling exercise end up renegotiating under duress.',
+    metaDescription:
+      'Cannabis labor compliance: labor peace agreements, wage-and-hour, trimmer classification, overtime on piece-rate, OSHA exposures, and the hiring rules operators keep missing.',
+    keywords: [
+      'cannabis labor peace agreement',
+      'cannabis LPA',
+      'cannabis unions',
+      'cannabis wage and hour',
+      'cannabis trimmer overtime',
+      'cannabis OSHA',
+      'cannabis employee classification',
+      'cannabis labor compliance',
+    ],
+    related: ['state-cannabis-licensing-guide-2026', 'indoor-cultivation-energy-efficiency', 'vet-cannabis-supplier-checklist'],
     readMin: 8,
     date: 'Nov 9, 2026',
     category: 'Operations',
@@ -379,6 +450,19 @@ export const ARTICLES: Article[] = [
     title: 'Cannabis Extraction Methods Compared — CO2, Hydrocarbon, Ethanol, Rosin',
     excerpt:
       'Cannabis extraction transforms biomass into the concentrates, vape oils, edibles, and topicals that drive the majority of category revenue in mature markets.',
+    metaDescription:
+      'CO2 vs hydrocarbon vs ethanol vs rosin: how each cannabis extraction method compares on yield, capex, throughput, product quality and state regulatory posture.',
+    keywords: [
+      'cannabis extraction methods',
+      'CO2 extraction cannabis',
+      'hydrocarbon extraction cannabis',
+      'ethanol extraction cannabis',
+      'rosin press cannabis',
+      'cannabis concentrate processing',
+      'cannabis extraction equipment',
+      'cannabis oil production',
+    ],
+    related: ['cultivation-ipm-best-practices', 'best-seed-to-sale-software', 'cannabis-packaging-compliance'],
     readMin: 7,
     date: 'Nov 2, 2026',
     category: 'Extraction & Processing',
@@ -390,6 +474,19 @@ export const ARTICLES: Article[] = [
     title: 'Dispensary Loyalty Programs That Actually Move Average Ticket',
     excerpt:
       'Discount-stacking burns margin and trains customers to wait for deals. Here is what the dispensary groups that run disciplined, high-retention loyalty programs do differently — and how to measure whether yours is working.',
+    metaDescription:
+      'Dispensary loyalty programs that actually move average ticket: the three metrics that matter, trigger-based reactivation, tiered structures, and compliance caps by state.',
+    keywords: [
+      'dispensary loyalty program',
+      'cannabis retail loyalty',
+      'dispensary CRM',
+      'dispensary customer retention',
+      'cannabis loyalty compliance',
+      'dispensary marketing',
+      'cannabis reactivation campaigns',
+      'dispensary POS loyalty',
+    ],
+    related: ['cannabis-dispensary-pos', 'cannabis-banking-dispensaries', 'best-seed-to-sale-software'],
     readMin: 6,
     date: 'Oct 26, 2026',
     category: 'Operations',
@@ -400,6 +497,19 @@ export const ARTICLES: Article[] = [
     title: 'Seed-to-Sale Software Compared — Metrc, BioTrack, Flowhub for Operators',
     excerpt:
       'Every cannabis plant grown commercially in a regulated state must be tracked from clone to consumer through state-mandated seed-to-sale systems.',
+    metaDescription:
+      'Metrc vs BioTrack vs Flowhub: how the major seed-to-sale and cannabis ERP systems compare for cultivators, processors and retailers in 2026.',
+    keywords: [
+      'seed to sale software',
+      'cannabis ERP',
+      'Metrc integration',
+      'BioTrack cannabis',
+      'Flowhub dispensary',
+      'cannabis track and trace',
+      'cannabis inventory software',
+      'cannabis compliance software',
+    ],
+    related: ['cannabis-dispensary-pos', 'cultivation-ipm-best-practices', 'vetting-cannabis-3pl'],
     readMin: 7,
     date: 'Oct 19, 2026',
     category: 'Technology',
@@ -411,6 +521,19 @@ export const ARTICLES: Article[] = [
     title: 'Hemp vs Cannabis — The Interstate Commerce Question in 2026',
     excerpt:
       'The 2018 Farm Bill opened up intoxicating hemp-derived cannabinoids to ship across state lines, and the 2024 reforms did not close the gap. Operators and buyers need a clear framework for what is legal to move where.',
+    metaDescription:
+      'Hemp vs cannabis in 2026: what the Farm Bill lets you ship across state lines, which states ban intoxicating hemp cannabinoids, and the sourcing rules dispensary buyers must follow.',
+    keywords: [
+      'hemp vs cannabis',
+      'delta-8 interstate commerce',
+      'Farm Bill cannabis',
+      'intoxicating hemp cannabinoids',
+      'cannabis interstate shipping',
+      'hemp derived THC',
+      'cannabis commerce clause',
+      'cannabis federal law 2026',
+    ],
+    related: ['state-cannabis-licensing-guide-2026', 'cannabis-packaging-compliance', 'cannabis-trademark-ip-protection'],
     readMin: 8,
     date: 'Oct 12, 2026',
     category: 'Regulatory Updates',
@@ -421,6 +544,19 @@ export const ARTICLES: Article[] = [
     title: 'Cannabis Packaging Compliance — Child-Resistant Requirements by State',
     excerpt:
       'Cannabis packaging is one of the most frequently cited compliance failures in regulatory audits. Penalties range from fines to license suspension for repeat violations.',
+    metaDescription:
+      'Cannabis packaging compliance: child-resistant requirements by state, labeling rules, warning statements, and the common audit failures that trigger fines or license suspension.',
+    keywords: [
+      'cannabis packaging compliance',
+      'child resistant cannabis packaging',
+      'cannabis labeling requirements',
+      'cannabis warning labels',
+      'ASTM D3475 cannabis',
+      'state cannabis packaging rules',
+      'cannabis exit bags',
+      'cannabis packaging audit',
+    ],
+    related: ['cannabis-trademark-ip-protection', 'vet-cannabis-supplier-checklist', 'state-cannabis-licensing-guide-2026'],
     readMin: 6,
     date: 'Oct 5, 2026',
     category: 'Compliance & Legal',
@@ -431,6 +567,19 @@ export const ARTICLES: Article[] = [
     title: 'How to Vet a Cannabis 3PL — Distribution, Insurance, and Chain of Custody',
     excerpt:
       'A 3PL partner is a license risk multiplier. Pick one that breaks chain of custody, loses a shipment, or shows up unlicensed and the manifest trail goes straight back to you.',
+    metaDescription:
+      'How to vet a cannabis 3PL: license verification, insurance with cannabis exclusion waived, chain-of-custody protocol, transit security, and the contract terms to insist on.',
+    keywords: [
+      'cannabis 3PL',
+      'cannabis logistics provider',
+      'cannabis distribution compliance',
+      'cannabis chain of custody',
+      'cannabis transport insurance',
+      'cannabis delivery license',
+      'cannabis 3PL vetting',
+      'cannabis supply chain',
+    ],
+    related: ['vet-cannabis-supplier-checklist', 'cannabis-business-insurance', 'best-seed-to-sale-software'],
     readMin: 7,
     date: 'Sep 28, 2026',
     category: 'Supply Chain',
@@ -441,6 +590,19 @@ export const ARTICLES: Article[] = [
     title: 'Cannabis Insurance — Product Liability, Crop, GL Coverage Explained',
     excerpt:
       'Cannabis businesses face the same risks as any commercial operation — slip-and-falls, product defects, theft, fire — but most carriers will not touch the industry, which leaves operators under-covered.',
+    metaDescription:
+      'Cannabis insurance in plain English: product liability, crop, general liability, property, and the exclusions every cannabis operator should check before signing a policy.',
+    keywords: [
+      'cannabis insurance',
+      'cannabis product liability insurance',
+      'cannabis crop insurance',
+      'dispensary insurance',
+      'cannabis general liability',
+      'cannabis business insurance 2026',
+      'cannabis property insurance',
+      'cannabis insurance brokers',
+    ],
+    related: ['cannabis-banking-dispensaries', 'vetting-cannabis-3pl', 'section-280e-cannabis-tax'],
     readMin: 8,
     date: 'Sep 21, 2026',
     category: 'Finance & Banking',
@@ -452,6 +614,19 @@ export const ARTICLES: Article[] = [
     title: 'Protecting a Cannabis Brand Without Federal Trademark Protection',
     excerpt:
       'The USPTO still refuses trademarks on goods in violation of the Controlled Substances Act. Here is the playbook brand operators actually use — state marks, ancillary classes, common-law rights, and the long game on federal filings.',
+    metaDescription:
+      'How cannabis brands protect IP without federal trademark registration: state marks, ancillary-class federal filings, licensing structures and enforcement playbook.',
+    keywords: [
+      'cannabis trademark',
+      'cannabis IP protection',
+      'cannabis brand protection',
+      'state cannabis trademark',
+      'cannabis Lanham Act',
+      'cannabis ancillary trademark',
+      'USPTO cannabis',
+      'cannabis brand licensing',
+    ],
+    related: ['state-cannabis-licensing-guide-2026', 'cannabis-packaging-compliance', 'hemp-vs-cannabis-interstate-commerce'],
     readMin: 7,
     date: 'Sep 14, 2026',
     category: 'Compliance & Legal',
@@ -462,6 +637,19 @@ export const ARTICLES: Article[] = [
     title: "Cannabis Dispensary POS Systems — 2026 Buyer's Guide",
     excerpt:
       'The point-of-sale system is the operational heart of every dispensary. It enforces purchase limits, verifies age, reports to the state, and moves inventory off the shelf.',
+    metaDescription:
+      "2026 cannabis dispensary POS buyer's guide: Treez, Dutchie, Flowhub, Cova, Blaze and others compared on compliance, hardware, integrations and ticket speed.",
+    keywords: [
+      'cannabis POS systems',
+      'dispensary POS',
+      'Dutchie POS',
+      'Treez POS',
+      'Flowhub POS',
+      'Cova POS',
+      'cannabis point of sale',
+      'dispensary compliance software',
+    ],
+    related: ['best-seed-to-sale-software', 'dispensary-loyalty-programs', 'cannabis-banking-dispensaries'],
     readMin: 7,
     date: 'Sep 7, 2026',
     category: 'Technology',
@@ -472,6 +660,19 @@ export const ARTICLES: Article[] = [
     title: 'Energy Efficiency in Indoor Cannabis Cultivation — LEDs, HVAC and Rebates',
     excerpt:
       'Indoor cannabis consumes 10x the electricity per square foot of a commercial office. In some utility territories the cost of power is the single largest line item on the P&L. Here is where operators are actually cutting it.',
+    metaDescription:
+      'Energy efficiency in indoor cannabis cultivation: LED retrofits, HVAC and dehumidification rightsizing, utility rebates and CO2 enrichment economics.',
+    keywords: [
+      'indoor cannabis energy efficiency',
+      'cannabis LED retrofit',
+      'cannabis HVAC',
+      'cannabis utility rebates',
+      'cannabis kWh per gram',
+      'cannabis grow energy cost',
+      'cannabis CO2 enrichment',
+      'cannabis cultivation efficiency',
+    ],
+    related: ['cultivation-ipm-best-practices', 'cannabis-extraction-methods', 'cannabis-labor-compliance'],
     readMin: 7,
     date: 'Aug 31, 2026',
     category: 'Cultivation & Growing',
@@ -482,6 +683,19 @@ export const ARTICLES: Article[] = [
     title: 'Section 280E Tax Survival Guide for Cannabis Operators',
     excerpt:
       'Section 280E of the Internal Revenue Code is the single largest financial burden on legal cannabis businesses — it denies deductions for ordinary business expenses on anything trafficking a Schedule I substance.',
+    metaDescription:
+      'Section 280E survival guide: what you can and cannot deduct, cost of goods sold strategies, entity structuring, and how to prepare for a 280E audit.',
+    keywords: [
+      'Section 280E cannabis',
+      'cannabis tax 280E',
+      'cannabis cost of goods sold',
+      'cannabis tax deductions',
+      'cannabis IRS audit',
+      'cannabis business tax 2026',
+      'dispensary tax strategy',
+      '280E workaround',
+    ],
+    related: ['cannabis-banking-dispensaries', 'cannabis-business-insurance', 'state-cannabis-licensing-guide-2026'],
     readMin: 7,
     date: 'Aug 24, 2026',
     category: 'Finance & Banking',

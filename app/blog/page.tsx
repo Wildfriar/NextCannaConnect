@@ -9,16 +9,60 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Cannabis Industry Insights | NextCanna Connect',
   description:
-    'Expert analysis, regulatory updates, and strategic intelligence for the professional cannabis industry.',
+    'Weekly cannabis B2B intelligence: licensing, cultivation, retail, banking, extraction, compliance. New guides every Monday from NextCanna Connect.',
   path: '/blog',
+  keywords: [
+    'cannabis industry insights', 'cannabis B2B blog', 'cannabis news 2026',
+    'dispensary operations', 'cannabis compliance', 'cannabis cultivation',
+    'cannabis banking', 'cannabis extraction', 'cannabis licensing',
+    'cannabis supply chain',
+  ],
 });
+
+function toIsoDate(d: string): string {
+  const t = Date.parse(d);
+  return Number.isNaN(t) ? d : new Date(t).toISOString().slice(0, 10);
+}
 
 export default function BlogPage() {
   const featured = ARTICLES.find((a) => a.featured)!;
   const rest = ARTICLES.filter((a) => !a.featured);
 
+  const collectionLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Cannabis Industry Insights',
+    description:
+      'Weekly cannabis B2B intelligence from NextCanna Connect — licensing, cultivation, retail, banking, extraction, compliance.',
+    url: 'https://nextcannaconnect.com/blog',
+    inLanguage: 'en-US',
+    isPartOf: { '@type': 'WebSite', name: 'NextCanna Connect', url: 'https://nextcannaconnect.com' },
+    hasPart: ARTICLES.map((a) => ({
+      '@type': 'Article',
+      headline: a.title,
+      url: `https://nextcannaconnect.com/blog/${a.slug}`,
+      datePublished: toIsoDate(a.date),
+      image: /^https?:\/\//i.test(a.image)
+        ? a.image
+        : `https://nextcannaconnect.com${a.image.startsWith('/') ? '' : '/'}${a.image}`,
+      articleSection: a.category,
+      author: { '@type': 'Organization', name: 'NextCanna Connect' },
+    })),
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://nextcannaconnect.com' },
+      { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://nextcannaconnect.com/blog' },
+    ],
+  };
+
   return (
     <div className="page wide">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <p className="kick">NextCanna Connect</p>
       <h1>Cannabis Industry Insights</h1>
       <p className="lede">
