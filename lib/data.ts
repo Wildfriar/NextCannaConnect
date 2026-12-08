@@ -237,7 +237,7 @@ export const PLANS: Plan[] = [
     slug: 'select',
     name: 'SELECT',
     displayName: 'Select',
-    price: '$19.99',
+    price: '$29.99',
     priceSub: '/mo',
     blurb: 'Enhanced listing with a full company profile and business inquiries.',
     features: [
@@ -248,15 +248,15 @@ export const PLANS: Plan[] = [
       'Customer inquiry form',
       'Access to the RFP Board',
       'Basic enhanced directory card',
-      '4 profile tabs',
     ],
     cta: 'Get Select',
+    badge: 'SELECT',
   },
   {
     slug: 'verified-pro',
     name: 'VERIFIED PRO',
     displayName: 'Verified Pro',
-    price: '$39.99',
+    price: '$79.99',
     priceSub: '/mo',
     blurb: 'Premium visibility and advanced profile tools for verified operators.',
     features: [
@@ -266,12 +266,10 @@ export const PLANS: Plan[] = [
       'Profile tabs (up to 7)',
       'Premium enhanced directory card',
       'Video embedding & social links',
-      'Analytics dashboard',
-      'Access to the RFP Board',
     ],
     cta: 'Get Verified Pro',
     highlighted: true,
-    badge: 'MOST POPULAR',
+    badge: 'VERIFIED PRO',
   },
 ];
 

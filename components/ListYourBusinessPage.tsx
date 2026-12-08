@@ -5,9 +5,19 @@ import Link from 'next/link';
 import { CATEGORIES, STATES, PLANS } from '@/lib/data';
 import { IconCheck } from '@/components/Icons';
 
-export default function ListYourBusinessPage() {
-  const [plan, setPlan] = useState<'free' | 'select' | 'verified-pro'>('select');
+type Props = {
+  initialPlan?: 'free' | 'select' | 'verified-pro';
+  claimSlug?: string;
+  claimCategory?: string;
+};
+
+export default function ListYourBusinessPage({ initialPlan, claimSlug, claimCategory }: Props = {}) {
+  const [plan, setPlan] = useState<'free' | 'select' | 'verified-pro'>(initialPlan ?? 'select');
   const [sent, setSent] = useState(false);
+  // Humanize a claim slug ("10-mile-gardens") into a business name ("10 Mile Gardens")
+  const prefillBusinessName = claimSlug
+    ? claimSlug.split('-').map((w) => w.replace(/^./, (c) => c.toUpperCase())).join(' ')
+    : '';
 
   return (
     <div className="page wide">
@@ -63,14 +73,19 @@ export default function ListYourBusinessPage() {
       >
         <input type="text" className="hp" name="website" tabIndex={-1} aria-hidden="true" autoComplete="off" />
 
+        {claimSlug && (
+          <div className="lyb-claim">
+            <strong>Claiming an existing listing:</strong> {prefillBusinessName}. Edit the fields below if anything is wrong.
+          </div>
+        )}
         <div className="lyb-grid">
           <div>
             <label>Business name *</label>
-            <input required />
+            <input required defaultValue={prefillBusinessName} />
           </div>
           <div>
             <label>Primary category *</label>
-            <select required defaultValue="">
+            <select required defaultValue={claimCategory ?? ''}>
               <option value="" disabled>
                 Select a category
               </option>

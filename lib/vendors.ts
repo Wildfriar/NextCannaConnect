@@ -37,6 +37,7 @@ export type Vendor = {
   licenseNumber?: string;
   licenseType?: string;
   licenseStatus?: string;
+  similarSlugs?: string[];
 };
 
 export const VENDORS: Vendor[] = vendorsData as Vendor[];

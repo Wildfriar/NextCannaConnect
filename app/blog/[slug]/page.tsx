@@ -50,13 +50,18 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
     related.length < 3 ? ARTICLES.filter((a) => a.slug !== slug && !related.includes(a)).slice(0, 3 - related.length) : [];
   const relatedAll = [...related, ...relatedFill];
 
+  // Normalize article.date (e.g. "Jun 24, 2026") to ISO-8601 for the JSON-LD.
+  function toIsoDate(d: string): string {
+    const t = Date.parse(d);
+    return Number.isNaN(t) ? d : new Date(t).toISOString().slice(0, 10);
+  }
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
     description: article.excerpt,
     image: article.image,
-    datePublished: article.date,
+    datePublished: toIsoDate(article.date),
     author: { '@type': 'Organization', name: 'NextCanna Connect' },
     publisher: {
       '@type': 'Organization',

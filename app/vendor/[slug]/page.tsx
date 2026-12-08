@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CATEGORIES } from '@/lib/data';
 import { VENDORS, vendorBySlug } from '@/lib/vendors';
+import VendorInquiryForm from '@/components/VendorInquiryForm';
 // Pre-render paid tiers at build; render + statically cache free listings
 // on first request. Every slug in VENDORS has a page.
 export const dynamicParams = true;
@@ -130,6 +131,12 @@ export default async function VendorPage({ params }: { params: Params }) {
             {locationStr && <span className="vendor-chip">{locationStr}</span>}
           </div>
           {v.shortDescription && <p className="lede" style={{ marginTop: 16 }}>{v.shortDescription}</p>}
+          {(v.tier === 'select' || v.tier === 'elite') && (
+            <div className="vendor-head-cta">
+              <a href="#get-in-touch" className="btn-tl">Request Wholesale Info</a>
+              <a href="#get-in-touch" className="btn-ot">Schedule Farm Visit</a>
+            </div>
+          )}
         </div>
       </div>
 
@@ -154,8 +161,11 @@ export default async function VendorPage({ params }: { params: Params }) {
       )}
 
       {(v.website || v.email || v.phone || v.statesServed?.length || v.serviceArea || v.foundedYear || v.secondaryCategory || v.licenseNumber) && (
-        <section className="vendor-section">
+        <section id="get-in-touch" className="vendor-section">
           <h2>Get in touch</h2>
+          {(v.tier === 'select' || v.tier === 'elite') && (
+            <VendorInquiryForm vendorName={v.name} vendorSlug={v.slug} serviceTags={v.serviceTags ?? []} />
+          )}
           <dl className="vendor-dl">
             {v.website && (
               <>
@@ -229,6 +239,42 @@ export default async function VendorPage({ params }: { params: Params }) {
           )}
         </section>
       )}
+
+      {v.similarSlugs && v.similarSlugs.length > 0 && (() => {
+        const similar = v.similarSlugs
+          .map((s) => vendorBySlug(s))
+          .filter((x): x is NonNullable<typeof x> => !!x)
+          .slice(0, 4);
+        if (similar.length === 0) return null;
+        return (
+          <section className="vendor-section">
+            <h2>Similar vendors</h2>
+            <div className="similar-grid">
+              {similar.map((s) => {
+                const sCat = CATEGORIES.find((c) => c.slug === s.category);
+                return (
+                  <Link key={s.slug} className="similar-card" href={`/vendor/${s.slug}`}>
+                    <div className="similar-logo">
+                      {s.logoUrl ? (
+                        <Image src={s.logoUrl} alt={`${s.name} logo`} fill sizes="80px" style={{ objectFit: 'contain' }} />
+                      ) : (
+                        <div className="similar-initials" style={{ background: s.logoColor || '#1A4A35' }} aria-hidden>
+                          {s.logoPlaceholder || s.name.slice(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                    </div>
+                    <div className="similar-body">
+                      <h3>{s.name}</h3>
+                      {sCat && <span className="similar-meta">{sCat.name}</span>}
+                      {s.shortDescription && <p>{s.shortDescription.slice(0, 160)}{s.shortDescription.length > 160 ? '…' : ''}</p>}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       <div className="cta-band">
         <h2>Looking for more operators like {v.name}?</h2>
