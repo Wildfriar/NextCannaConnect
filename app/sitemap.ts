@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
 import { CATEGORIES } from '@/lib/data';
-import { VENDORS } from '@/lib/vendors';
+import { PROFILEABLE_VENDORS } from '@/lib/vendors';
 import { ARTICLES } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'daily',
     priority: 0.8,
   }));
-  const vendorEntries: MetadataRoute.Sitemap = VENDORS.map((v) => ({
+  const vendorEntries: MetadataRoute.Sitemap = PROFILEABLE_VENDORS.map((v) => ({
     url: `${SITE_URL}/vendor/${v.slug}`,
     lastModified: now,
     changeFrequency: 'weekly',

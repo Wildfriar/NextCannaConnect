@@ -8,6 +8,8 @@ import { buildMetadata } from '@/lib/seo';
 
 type Params = Promise<{ category: string }>;
 
+const PAGE_SIZE = 60;
+
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ category: c.slug }));
 }
@@ -31,7 +33,9 @@ export default async function DirectoryCategoryPage({ params }: { params: Params
   const { category } = await params;
   const cat = CATEGORIES.find((c) => c.slug === category);
   if (!cat) notFound();
-  const vendors = vendorsByCategory(category);
+  const allVendors = vendorsByCategory(category);
+  const vendors = allVendors.slice(0, PAGE_SIZE);
+  const remaining = Math.max(0, allVendors.length - vendors.length);
 
   return (
     <div className="page wide">
@@ -40,6 +44,9 @@ export default async function DirectoryCategoryPage({ params }: { params: Params
       </p>
       <h1>{cat.name}</h1>
       <p className="lede">{cat.blurb}</p>
+      <p className="meta" style={{ marginBottom: 20 }}>
+        {allVendors.length} {allVendors.length === 1 ? 'listing' : 'listings'} in this category
+      </p>
 
       {vendors.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '48px 0', color: 'var(--gray-7)' }}>
@@ -49,18 +56,22 @@ export default async function DirectoryCategoryPage({ params }: { params: Params
           </Link>
         </div>
       ) : (
-        <div className="cards-grid" style={{ margin: '24px 0 40px' }}>
-          {vendors.map((v) => (
-            <ListingCard
-              key={v.slug}
-              listing={{
-                name: v.name,
-                tag: v.tier === 'select' || v.tier === 'elite' ? 'Select' : 'Featured',
-                category: cat.name,
-              }}
-            />
-          ))}
-        </div>
+        <>
+          <div className="cards-grid" style={{ margin: '12px 0 20px' }}>
+            {vendors.map((v) => (
+              <ListingCard key={v.slug} vendor={v} categoryName={cat.name} />
+            ))}
+          </div>
+          {remaining > 0 && (
+            <p style={{ textAlign: 'center', color: 'var(--gray-7)', margin: '0 0 32px' }}>
+              Showing {vendors.length} of {allVendors.length}. More listings coming to this view soon —{' '}
+              <Link href="/contact" style={{ color: 'var(--teal)', fontWeight: 600 }}>
+                contact us
+              </Link>{' '}
+              to find a specific operator.
+            </p>
+          )}
+        </>
       )}
 
       <div className="cta-band">

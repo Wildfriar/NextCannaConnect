@@ -3,13 +3,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CATEGORIES } from '@/lib/data';
-import { VENDORS, vendorBySlug } from '@/lib/vendors';
+import { PROFILEABLE_VENDORS, vendorBySlug } from '@/lib/vendors';
+export const dynamicParams = false;
 import { buildMetadata } from '@/lib/seo';
 
 type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
-  return VENDORS.map((v) => ({ slug: v.slug }));
+  return PROFILEABLE_VENDORS.map((v) => ({ slug: v.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

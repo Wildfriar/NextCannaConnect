@@ -39,10 +39,23 @@ export function vendorBySlug(slug: string): Vendor | undefined {
   return VENDORS.find((v) => v.slug === slug);
 }
 
+const TIER_RANK: Record<string, number> = { elite: 0, select: 1, free: 2 };
+
 export function vendorsByCategory(categorySlug: string): Vendor[] {
-  return VENDORS.filter((v) => v.category === categorySlug);
+  return VENDORS.filter((v) => v.category === categorySlug).sort((a, b) => {
+    const ta = TIER_RANK[a.tier] ?? 9;
+    const tb = TIER_RANK[b.tier] ?? 9;
+    if (ta !== tb) return ta - tb;
+    return a.name.localeCompare(b.name);
+  });
 }
 
 export function vendorByName(name: string): Vendor | undefined {
   return VENDORS.find((v) => v.name.toLowerCase() === name.toLowerCase());
 }
+
+export function hasProfilePage(v: Vendor): boolean {
+  return v.tier === 'select' || v.tier === 'elite';
+}
+
+export const PROFILEABLE_VENDORS: Vendor[] = VENDORS.filter(hasProfilePage);

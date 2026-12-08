@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { IconCategory } from './Icons';
 import type { Listing } from '@/lib/data';
 import { hash, initials, LISTING_IMAGES } from '@/lib/data';
-import { vendorByName } from '@/lib/vendors';
+import { hasProfilePage, vendorByName, type Vendor } from '@/lib/vendors';
 
 // Brand-safe gradient palettes for listings without a real brand photo on file.
 const GRADS = [
@@ -15,56 +15,97 @@ const GRADS = [
 ];
 const TEXTCOLORS = ['#003320', '#196774', '#333121', '#023E73', '#8a6c1f'];
 
-export default function ListingCard({ listing }: { listing: Listing }) {
-  const photo = LISTING_IMAGES[listing.name];
-  const vendor = vendorByName(listing.name);
-  const href = vendor ? `/vendor/${vendor.slug}` : '/directory';
-  const h = hash(listing.name);
-  const g = h % GRADS.length;
-  const letters = initials(listing.name);
+type Props = {
+  listing?: Listing;
+  vendor?: Vendor;
+  categoryName?: string;
+};
 
-  return (
-    <Link className="acard" href={href}>
+export default function ListingCard({ listing, vendor: vendorProp, categoryName }: Props) {
+  const name = vendorProp?.name ?? listing?.name ?? '';
+  const vendor = vendorProp ?? vendorByName(name);
+  const canLink = vendor ? hasProfilePage(vendor) : false;
+  const href = vendor && canLink ? `/vendor/${vendor.slug}` : null;
+
+  // Pick image source. Prefer a logo (fits contained), fall back to banner/photo (cover).
+  let photo: string | undefined;
+  let isLogo = false;
+  if (vendor?.logoUrl) {
+    photo = vendor.logoUrl;
+    isLogo = true;
+  } else if (vendor?.bannerImageUrl) {
+    photo = vendor.bannerImageUrl;
+    // Many of the live "banner" URLs are in fact logos stored on ganjapreneur.com or
+    // a brand's own site. Treat PNGs as logos (they usually have transparency).
+    isLogo = /\.png($|\?)/i.test(photo) || /logo|mark|icon/i.test(photo);
+  } else if (LISTING_IMAGES[name]) {
+    photo = LISTING_IMAGES[name];
+    isLogo = /\.png($|\?)/i.test(photo) || /logo|mark|icon/i.test(photo);
+  }
+
+  const tier = vendor?.tier ?? (listing?.tag === 'Select' ? 'select' : 'free');
+  const tierLabel = tier === 'elite' ? 'Verified Pro' : tier === 'select' ? 'Select' : null;
+
+  const h = hash(name);
+  const g = h % GRADS.length;
+  const letters = (vendor?.logoPlaceholder || initials(name)).slice(0, 2);
+  const displayCategory = categoryName ?? listing?.category;
+
+  const Inner = (
+    <>
       <div className="im">
         {photo ? (
           <Image
             src={photo}
-            alt={listing.name}
+            alt={name}
             fill
             sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw"
-            style={{ objectFit: 'cover' }}
+            style={{ objectFit: isLogo ? 'contain' : 'cover' }}
             loading="lazy"
           />
         ) : (
           <div
             className="initials"
-            style={{ background: GRADS[g], color: TEXTCOLORS[g] }}
+            style={{ background: vendor?.logoColor || GRADS[g], color: vendor?.logoColor ? '#fff' : TEXTCOLORS[g] }}
             aria-hidden
           >
             {letters}
           </div>
         )}
-        {listing.tag === 'Select' ? (
+        {tierLabel === 'Verified Pro' ? (
+          <span className="pill-pro">Verified Pro</span>
+        ) : tierLabel === 'Select' ? (
           <span className="pill-select">Select</span>
-        ) : (
-          <span className="pill-feat">Featured</span>
-        )}
+        ) : null}
       </div>
       <div className="bd">
-        <h3>{listing.name}</h3>
-        {listing.category && (
+        <h3>{name}</h3>
+        {displayCategory && (
           <div className="meta">
             <IconCategory />
-            <span>{listing.category}</span>
+            <span>{displayCategory}</span>
           </div>
         )}
-        <span className="view">
-          View Profile
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </span>
+        {canLink ? (
+          <span className="view">
+            View Profile
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        ) : (
+          <span className="view muted">Basic listing</span>
+        )}
       </div>
-    </Link>
+    </>
   );
+
+  if (href) {
+    return (
+      <Link className="acard" href={href}>
+        {Inner}
+      </Link>
+    );
+  }
+  return <div className="acard no-link">{Inner}</div>;
 }
