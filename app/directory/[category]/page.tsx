@@ -8,7 +8,7 @@ import { buildMetadata } from '@/lib/seo';
 
 type Params = Promise<{ category: string }>;
 
-const PAGE_SIZE = 60;
+const PAGE_SIZE = 240;
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ category: c.slug }));

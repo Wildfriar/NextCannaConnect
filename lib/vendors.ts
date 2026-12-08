@@ -60,8 +60,9 @@ export function vendorByName(name: string): Vendor | undefined {
   return VENDORS.find((v) => v.name.toLowerCase() === name.toLowerCase());
 }
 
-export function hasProfilePage(v: Vendor): boolean {
-  return v.tier === 'select' || v.tier === 'elite';
+// Every listing on the live site has its own page, regardless of tier.
+export function hasProfilePage(_v: Vendor): boolean {
+  return true;
 }
 
-export const PROFILEABLE_VENDORS: Vendor[] = VENDORS.filter(hasProfilePage);
+export const PROFILEABLE_VENDORS: Vendor[] = VENDORS;

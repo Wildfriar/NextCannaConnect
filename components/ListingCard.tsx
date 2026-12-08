@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { IconCategory } from './Icons';
 import type { Listing } from '@/lib/data';
 import { hash, initials, LISTING_IMAGES } from '@/lib/data';
-import { hasProfilePage, vendorByName, type Vendor } from '@/lib/vendors';
+import { vendorByName, type Vendor } from '@/lib/vendors';
 
 // Brand-safe gradient palettes for listings without a real brand photo on file.
 const GRADS = [
@@ -24,8 +24,7 @@ type Props = {
 export default function ListingCard({ listing, vendor: vendorProp, categoryName }: Props) {
   const name = vendorProp?.name ?? listing?.name ?? '';
   const vendor = vendorProp ?? vendorByName(name);
-  const canLink = vendor ? hasProfilePage(vendor) : false;
-  const href = vendor && canLink ? `/vendor/${vendor.slug}` : null;
+  const href = vendor ? `/vendor/${vendor.slug}` : null;
 
   // Pick image source. Prefer a logo (fits contained), fall back to banner/photo (cover).
   let photo: string | undefined;
@@ -86,16 +85,12 @@ export default function ListingCard({ listing, vendor: vendorProp, categoryName 
             <span>{displayCategory}</span>
           </div>
         )}
-        {canLink ? (
-          <span className="view">
-            View Profile
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </span>
-        ) : (
-          <span className="view muted">Basic listing</span>
-        )}
+        <span className="view">
+          View Profile
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
       </div>
     </>
   );

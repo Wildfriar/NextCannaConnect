@@ -3,14 +3,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CATEGORIES } from '@/lib/data';
-import { PROFILEABLE_VENDORS, vendorBySlug } from '@/lib/vendors';
-export const dynamicParams = false;
+import { VENDORS, vendorBySlug } from '@/lib/vendors';
+// Pre-render paid tiers at build; render + statically cache free listings
+// on first request. Every slug in VENDORS has a page.
+export const dynamicParams = true;
+export const revalidate = 86400;
 import { buildMetadata } from '@/lib/seo';
 
 type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
-  return PROFILEABLE_VENDORS.map((v) => ({ slug: v.slug }));
+  return VENDORS.filter((v) => v.tier === 'select' || v.tier === 'elite').map((v) => ({ slug: v.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
