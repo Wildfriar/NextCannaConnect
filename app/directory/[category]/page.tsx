@@ -51,7 +51,7 @@ export default async function DirectoryCategoryPage({ params }: { params: Params
       {vendors.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '48px 0', color: 'var(--gray-7)' }}>
           <p>No listings in this category yet.</p>
-          <Link href="/list-your-business" className="btn-tl" style={{ marginTop: 20 }}>
+          <Link href="/signup" className="btn-tl" style={{ marginTop: 20 }}>
             List your business
           </Link>
         </div>
@@ -78,7 +78,7 @@ export default async function DirectoryCategoryPage({ params }: { params: Params
         <h2>Don&apos;t see your business here?</h2>
         <p>Claim or create a listing in minutes — the directory is updated continuously.</p>
         <div className="row-cta">
-          <Link href="/list-your-business" className="btn-tl">List Your Business</Link>
+          <Link href="/signup" className="btn-tl">List Your Business</Link>
           <Link href="/directory" className="btn-ot" style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }}>
             Back to directory
           </Link>

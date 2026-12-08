@@ -63,7 +63,7 @@ export default function PricingPage() {
               <span>{p.priceSub}</span>
             </div>
             <div className="ps">{p.slug === 'free' ? 'No card needed' : 'Launch rate locked for 12 months'}</div>
-            <Link href="/list-your-business" className={`btn-${p.slug === 'free' ? 'ot' : 'tl'} btn-plan`}>
+            <Link href="/signup" className={`btn-${p.slug === 'free' ? 'ot' : 'tl'} btn-plan`}>
               {p.cta}
             </Link>
             <ul>
@@ -127,10 +127,10 @@ export default function PricingPage() {
         <h2>Ready to Grow Your Cannabis Business?</h2>
         <p>Join hundreds of verified cannabis operators already on NextCanna Connect.</p>
         <div className="row-cta">
-          <Link href="/list-your-business" className="btn-ot" style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }}>
+          <Link href="/signup" className="btn-ot" style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }}>
             Get Listed Free
           </Link>
-          <Link href="/list-your-business" className="btn-tl">
+          <Link href="/signup" className="btn-tl">
             Get Verified Pro
           </Link>
         </div>

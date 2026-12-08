@@ -23,10 +23,13 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   formatDetection: { telephone: false, email: false, address: false },
+  verification: {
+    google: 'O_FEgDygtJCPaz2oReiIc1Qq9SMZNnivXVwhBzh2nm8',
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#026873',
+  themeColor: '#003320',
   width: 'device-width',
   initialScale: 1,
 };

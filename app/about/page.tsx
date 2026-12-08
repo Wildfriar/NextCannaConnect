@@ -113,7 +113,7 @@ export default function AboutPage() {
         </h2>
         <p>Join a network built on trust, transparency, and real operators.</p>
         <div className="row-cta">
-          <Link href="/list-your-business" className="btn-tl">
+          <Link href="/signup" className="btn-tl">
             List Your Business <IconArrow width={16} height={16} />
           </Link>
         </div>

@@ -114,7 +114,7 @@ export default function HomePage() {
               businesses — complemented by premium tiers designed to accelerate buyer acquisition and marketplace
               growth.
             </p>
-            <Link href="/list-your-business" className="btn-white">
+            <Link href="/signup" className="btn-white">
               Claim Your FREE Listing
             </Link>
           </div>

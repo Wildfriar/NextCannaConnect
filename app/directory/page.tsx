@@ -36,7 +36,7 @@ export default function CategoriesPage() {
           listed under the right classification.
         </p>
         <div className="row-cta">
-          <Link href="/list-your-business" className="btn-tl">
+          <Link href="/signup" className="btn-tl">
             List Your Business
           </Link>
           <Link href="/contact" className="btn-ot" style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }}>

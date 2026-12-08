@@ -23,12 +23,27 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: 'Vendor | NextCanna Connect',
     description: 'Vendor profile on the NextCanna Connect B2B cannabis marketplace.',
     path: `/vendor/${slug}`,
+    noindex: true,
   });
   const cat = CATEGORIES.find((c) => c.slug === v.category);
+  const locLabel = [v.location?.city, v.location?.state].filter(Boolean).join(', ') || v.location?.state;
+  const base = v.shortDescription || `${v.name} — ${cat?.name ?? 'cannabis industry'} on NextCanna Connect.`;
+  const description = locLabel ? `${base} Located in ${locLabel}.` : base;
   return buildMetadata({
     title: `${v.name} | NextCanna Connect`,
-    description: v.shortDescription || `${v.name} — ${cat?.name ?? 'cannabis industry'} on NextCanna Connect.`,
+    description,
     path: `/vendor/${slug}`,
+    keywords: [
+      'cannabis marketplace',
+      'cannabis directory',
+      'cannabis manufacturers',
+      'cannabis consultants',
+      'cannabis suppliers',
+    ],
+    ogType: 'profile',
+    ogImageUrl: v.bannerImageUrl || v.logoUrl,
+    ogImageAlt: v.name,
+    noindex: true,
   });
 }
 
@@ -44,8 +59,39 @@ export default async function VendorPage({ params }: { params: Params }) {
   const tierLabel = v.tier === 'elite' ? 'Verified Pro' : v.tier === 'select' ? 'Select' : 'Free';
   const locationStr = [v.location?.city, v.location?.state].filter(Boolean).join(', ');
 
+  const sameAs = [v.website, v.linkedinUrl, v.instagramUrl, v.youtubeUrl].filter(Boolean) as string[];
+  const localBusinessLd: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': `https://nextcannaconnect.com/vendor/${v.slug}`,
+    name: v.name,
+    url: `https://nextcannaconnect.com/vendor/${v.slug}`,
+    description: v.shortDescription,
+  };
+  if (sameAs.length) localBusinessLd.sameAs = sameAs;
+  if (v.logoUrl) localBusinessLd.logo = v.logoUrl;
+  if (v.phone) localBusinessLd.telephone = v.phone;
+  if (v.email) localBusinessLd.email = v.email;
+  if (v.location?.state) {
+    localBusinessLd.address = {
+      '@type': 'PostalAddress',
+      ...(v.location.address ? { streetAddress: v.location.address } : {}),
+      ...(v.location.city ? { addressLocality: v.location.city } : {}),
+      ...(v.location.state ? { addressRegion: v.location.state } : {}),
+      ...(v.location.zip ? { postalCode: v.location.zip } : {}),
+    };
+  }
+  if (v.statesServed && v.statesServed.length > 0) {
+    localBusinessLd.areaServed = v.statesServed.map((s) => ({ '@type': 'AdministrativeArea', name: s }));
+  }
+  if (v.foundedYear) localBusinessLd.foundingDate = String(v.foundedYear);
+
   return (
     <div className="page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+      />
       <p className="kick">
         <Link href="/directory" style={{ color: 'var(--teal)' }}>Directory</Link>
         {cat && (

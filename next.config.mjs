@@ -9,6 +9,7 @@ const nextConfig = {
     return [
       { source: '/categories', destination: '/directory', permanent: true },
       { source: '/categories/:slug*', destination: '/directory/:slug*', permanent: true },
+      { source: '/list-your-business', destination: '/signup', permanent: true },
     ];
   },
 };

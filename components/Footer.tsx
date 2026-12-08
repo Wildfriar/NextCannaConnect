@@ -22,7 +22,7 @@ export default function Footer() {
               <Link href="/rfp-board">RFP Board</Link>
               <Link href="/pricing">Pricing</Link>
               <Link href="/blog">Blog</Link>
-              <Link href="/list-your-business">Sign Up</Link>
+              <Link href="/signup">Sign Up</Link>
             </div>
             <div>
               <h4>Company</h4>
@@ -44,7 +44,7 @@ export default function Footer() {
             </div>
             <div>
               <h4>Get Started</h4>
-              <Link href="/list-your-business">List Your Business</Link>
+              <Link href="/signup">List Your Business</Link>
               <Link href="/pricing">Compare Plans</Link>
               <Link href="/contact">Talk to Us</Link>
             </div>

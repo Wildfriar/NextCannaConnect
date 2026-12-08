@@ -61,7 +61,7 @@ export default function Header() {
             <Link href="/signin" className="btn-ghost">
               Sign In
             </Link>
-            <Link href="/list-your-business" className="btn-tl">
+            <Link href="/signup" className="btn-tl">
               List Your Business
             </Link>
           </div>
@@ -92,7 +92,7 @@ export default function Header() {
           <Link href="/signin" className="btn-ot" onClick={() => setOpen(false)} style={{ flex: 1, textAlign: 'center' }}>
             Sign In
           </Link>
-          <Link href="/list-your-business" className="btn-tl" onClick={() => setOpen(false)} style={{ flex: 1, justifyContent: 'center' }}>
+          <Link href="/signup" className="btn-tl" onClick={() => setOpen(false)} style={{ flex: 1, justifyContent: 'center' }}>
             List Your Business
           </Link>
         </div>

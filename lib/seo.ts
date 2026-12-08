@@ -21,32 +21,46 @@ type Params = {
   description: string;
   path: string;
   keywords?: string[];
+  ogType?: 'website' | 'profile' | 'article';
+  ogImageUrl?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
 };
 
-export function buildMetadata({ title, description, path, keywords }: Params): Metadata {
+export function buildMetadata({
+  title,
+  description,
+  path,
+  keywords,
+  ogType,
+  ogImageUrl,
+  ogImageAlt,
+  noindex,
+}: Params): Metadata {
   const url = SITE_URL + (path === '/' ? '' : path);
-  const ogImage = `${SITE_URL}/opengraph-image.png`;
+  const genericOg = `${SITE_URL}/opengraph-image.png`;
+  const image = ogImageUrl || genericOg;
+  const imageAlt = ogImageAlt || 'NextCanna Connect — Where cannabis operators connect';
   const kw = keywords ?? SHARED_KEYWORDS;
   return {
     title,
     description,
     keywords: kw,
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       title,
       description,
       url,
       siteName: SITE_NAME,
       locale: 'en_US',
-      type: 'website',
+      type: (ogType as 'website' | 'profile' | 'article' | undefined) ?? 'website',
       images: [
         {
-          url: ogImage,
+          url: image,
           width: 1200,
           height: 630,
-          alt: 'NextCanna Connect — Where cannabis operators connect',
-          type: 'image/png',
+          alt: imageAlt,
         },
       ],
     },
@@ -56,11 +70,10 @@ export function buildMetadata({ title, description, path, keywords }: Params): M
       description,
       images: [
         {
-          url: ogImage,
+          url: image,
           width: 1200,
           height: 630,
-          alt: 'NextCanna Connect — Where cannabis operators connect',
-          type: 'image/png',
+          alt: imageAlt,
         } as unknown as string,
       ],
     },

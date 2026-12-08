@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
 import { CATEGORIES } from '@/lib/data';
-import { PROFILEABLE_VENDORS } from '@/lib/vendors';
+import { VENDORS } from '@/lib/vendors';
 import { ARTICLES } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
-    { url: `${SITE_URL}/list-your-business`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/signup`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/disclaimer`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
@@ -26,12 +26,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'daily',
     priority: 0.8,
   }));
-  const vendorEntries: MetadataRoute.Sitemap = PROFILEABLE_VENDORS.map((v) => ({
-    url: `${SITE_URL}/vendor/${v.slug}`,
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.6,
-  }));
+  // Paid-tier vendor URLs only — free listings are noindex (mirrors live).
+  const vendorEntries: MetadataRoute.Sitemap = VENDORS
+    .filter((v) => v.tier === 'select' || v.tier === 'elite')
+    .map((v) => ({
+      url: `${SITE_URL}/vendor/${v.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    }));
   const articleEntries: MetadataRoute.Sitemap = ARTICLES.map((a) => ({
     url: `${SITE_URL}/blog/${a.slug}`,
     lastModified: now,

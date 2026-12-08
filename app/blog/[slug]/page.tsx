@@ -123,7 +123,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
 
       <div className="article-share">
         <Link href="/blog" className="btn-ot">← Back to insights</Link>
-        <Link href="/list-your-business" className="btn-tl">List your business</Link>
+        <Link href="/signup" className="btn-tl">List your business</Link>
       </div>
 
       {relatedAll.length > 0 && (

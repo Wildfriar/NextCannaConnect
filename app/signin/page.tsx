@@ -23,7 +23,7 @@ export default function SignInPage() {
         soon.
       </p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
-        <Link href="/list-your-business" className="btn-tl">
+        <Link href="/signup" className="btn-tl">
           List your business
         </Link>
         <Link href="/contact" className="btn-ot">
