@@ -86,7 +86,7 @@ export default function AboutPage() {
         <div className="pillar">
           <div className="n">01</div>
           <h3>Real Operators</h3>
-          <p>Every listing on this platform represents a legitimate business. We verify so you don't have to guess.</p>
+          <p>Every Verified listing on this platform represents a legitimate business. We verify so you don't have to guess.</p>
         </div>
         <div className="pillar">
           <div className="n">02</div>
